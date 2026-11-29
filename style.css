@@ -2864,32 +2864,6 @@ span:first-child {
   font-size: 16px;
 }
 
-
-
-/* ==========================================
-   MOBILE ONLY — FIX ARROW EMOJIS
-========================================== */
-
-@media (max-width: 600px) {
-
-  .text-arrow {
-    font-size: 0 !important;
-    font-family: Arial, sans-serif;
-  }
-
-  .text-arrow::before {
-    content: "\2190";
-    display: inline-block;
-    font-family: Arial, sans-serif;
-    font-size: 19px;
-    font-weight: 700;
-    line-height: 1;
-  }
-
-}
-
-
-
 /* MOBILE ONLY — SMALLER FLOATING EMOJIS */
 
 @media (max-width: 600px) {
@@ -2897,7 +2871,6 @@ span:first-child {
     scale: 0.8;
   }
 }
-
 
 /* ==========================================
    MOBILE ONLY — EMOJI SPACING
@@ -2922,6 +2895,47 @@ span:first-child {
   }
 
 }
+
+
+/* ==========================================
+   MOBILE ONLY — CUSTOM SVG ARROWS
+   DESKTOP REMAINS UNCHANGED
+========================================== */
+
+@media (max-width: 600px) {
+
+  .text-arrow {
+    display: inline-block;
+
+    width: 21px;
+    height: 19px;
+
+    font-size: 0 !important;
+    line-height: 0;
+
+    flex-shrink: 0;
+
+    background-color: currentColor;
+
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath fill='black' d='M9 0 L0 10 L9 20 L9 14 L24 14 L24 6 L9 6 Z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath fill='black' d='M9 0 L0 10 L9 20 L9 14 L24 14 L24 6 L9 6 Z'/%3E%3C/svg%3E");
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+
+    -webkit-mask-position: center;
+    mask-position: center;
+
+    -webkit-mask-size: contain;
+    mask-size: contain;
+  }
+
+  .text-arrow.forward-arrow {
+    transform: rotate(180deg);
+  }
+
+}
+
 
 
 
