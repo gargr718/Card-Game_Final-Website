@@ -2907,8 +2907,8 @@ span:first-child {
   .text-arrow {
     display: inline-block;
 
-    width: 21px;
-    height: 19px;
+    width: 18px;
+    height: 16px;
 
     font-size: 0 !important;
     line-height: 0;
@@ -2935,6 +2935,38 @@ span:first-child {
   }
 
 }
+
+
+/* ==========================================
+   MOBILE ONLY — ARROW SIZE & ALIGNMENT
+========================================== */
+
+@media (max-width: 600px) {
+
+  /* Slightly smaller arrows */
+  .text-arrow {
+    width: 18px;
+    height: 16px;
+    vertical-align: middle;
+  }
+
+  /* Keep card titles and arrows aligned */
+  .card-option .option-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  /* Center arrows inside buttons */
+  .primary-btn .text-arrow,
+  .secondary-btn .text-arrow,
+  .back-btn .text-arrow {
+    vertical-align: middle;
+  }
+
+}
+
 
 
 
