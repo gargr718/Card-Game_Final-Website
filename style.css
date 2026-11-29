@@ -2865,14 +2865,29 @@ span:first-child {
 }
 
 
-/* MOBILE ONLY — TEXT ARROWS */
+
+/* ==========================================
+   MOBILE ONLY — FIX ARROW EMOJIS
+========================================== */
 
 @media (max-width: 600px) {
+
   .text-arrow {
+    font-size: 0 !important;
     font-family: Arial, sans-serif;
-    font-variant-emoji: text;
   }
+
+  .text-arrow::before {
+    content: "\2190";
+    display: inline-block;
+    font-family: Arial, sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
 }
+
 
 
 /* MOBILE ONLY — SMALLER FLOATING EMOJIS */
@@ -2882,6 +2897,32 @@ span:first-child {
     scale: 0.8;
   }
 }
+
+
+/* ==========================================
+   MOBILE ONLY — EMOJI SPACING
+========================================== */
+
+@media (max-width: 600px) {
+
+  .check-floating-emoji:nth-child(4n + 1) {
+    margin-left: -8px;
+  }
+
+  .check-floating-emoji:nth-child(4n + 2) {
+    margin-left: 8px;
+  }
+
+  .check-floating-emoji:nth-child(4n + 3) {
+    margin-left: -4px;
+  }
+
+  .check-floating-emoji:nth-child(4n + 4) {
+    margin-left: 4px;
+  }
+
+}
+
 
 
 
