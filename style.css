@@ -2865,5 +2865,25 @@ span:first-child {
 }
 
 
+/* MOBILE ONLY — TEXT ARROWS */
+
+@media (max-width: 600px) {
+  .text-arrow {
+    font-family: Arial, sans-serif;
+    font-variant-emoji: text;
+  }
+}
+
+
+/* MOBILE ONLY — SMALLER FLOATING EMOJIS */
+
+@media (max-width: 600px) {
+  .check-floating-emoji {
+    scale: 0.8;
+  }
+}
+
+
+
 
 
