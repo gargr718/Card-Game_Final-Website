@@ -1,0 +1,1761 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>You Have No Choice</title>
+
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- JAVASCRIPT FILES -->
+<script src="main.js" defer></script>
+<script src="indecision.js" defer></script>
+<script src="impatience.js" defer></script>
+<script src="overwhelm.js" defer></script>
+<script src="pressure.js" defer></script>
+<script src="checking.js" defer></script>
+<script src="ending.js" defer></script>
+<script src="report.js" defer></script>
+</head>
+
+<body class="on-home">
+
+  <!-- NAVIGATION -->
+  <header class="site-header">
+
+    <button id="back-btn" class="back-btn"
+            aria-label="Go back" hidden>
+      <span class="text-arrow">⬅</span>
+      <span>BACK</span>
+    </button>
+
+    <img
+      src="arrow logo.png"
+      alt="You Have No Choice symbol"
+      class="header-symbol">
+
+  </header>
+
+  <main id="app">
+
+    <!-- HOMEPAGE -->
+    <section id="home" class="screen active">
+
+      <div class="home-symbol">
+        <img
+          src="arrow logo.png"
+          alt="You Have No Choice symbol">
+      </div>
+
+      <p class="eyebrow">READY TO LOSE CONTROL?</p>
+
+      <h1>YOU HAVE NO CHOICE</h1>
+
+      <p class="subtitle">A Game of False Freedom</p>
+
+      <p class="body-copy intro">
+        Every decision is yours.<br>
+        Until it isn't.
+      </p>
+
+      <button class="primary-btn" id="start-btn">
+        <span>MAKE A DECISION</span>
+        <span class="text-arrow forward-arrow"
+              aria-hidden="true">⬅</span>
+      </button>
+
+      <p class="supporting-text home-note">
+        Participation is entirely voluntary. Supposedly.
+      </p>
+
+    </section>
+
+
+    <!-- CHOOSE CARD 02 OR 03 -->
+    <section id="card-selection" class="screen">
+
+      <p class="eyebrow">YOUR FIRST DECISION</p>
+
+      <h2>MAKE UP YOUR MIND.</h2>
+
+      <p class="body-copy">
+        Two Indecision cards. Pick whichever feels right.
+        Or whichever feels less wrong.
+      </p>
+
+      <div class="advice-box">
+
+        <div class="advice-header">
+          <span>OUR ADVICE</span>
+
+          <span class="changing-indicator">
+            <span class="indicator-dot"></span>
+            SUBJECT TO CHANGE
+          </span>
+        </div>
+
+        <p id="selection-advice"
+           class="dynamic-message"
+           aria-live="off">
+          We'd go with Card 02. Probably.
+        </p>
+
+        <div class="advice-progress">
+          <div class="advice-progress-fill"></div>
+        </div>
+
+      </div>
+
+      <div class="card-options">
+
+        <button class="card-option" data-card="2">
+          <span class="option-category">INDECISION</span>
+          <span class="option-number">02</span>
+          <span class="option-title">DON'T OVERTHINK IT</span>
+          <span class="text-arrow forward-arrow option-arrow"
+                aria-hidden="true">⬅</span>
+        </button>
+
+        <button class="card-option" data-card="3">
+          <span class="option-category">INDECISION</span>
+          <span class="option-number">03</span>
+          <span class="option-title">SECOND THOUGHTS?</span>
+          <span class="text-arrow forward-arrow option-arrow"
+                aria-hidden="true">⬅</span>
+        </button>
+
+      </div>
+
+      <p class="supporting-text selection-note">
+        There's no wrong choice. Probably.
+      </p>
+
+    </section>
+
+
+    <!-- READ PHYSICAL CARD -->
+    <section id="card-ready" class="screen">
+
+      <p class="eyebrow">INDECISION</p>
+
+      <h2 id="ready-title">CARD 02</h2>
+
+      <p class="subtitle" id="ready-subtitle">
+        Don't Overthink It
+      </p>
+
+      <div class="small-rule"></div>
+
+      <p class="body-copy ready-copy">
+        Read your card first.
+        The website has its own opinions.
+        They may not agree.
+      </p>
+
+      <button class="primary-btn" id="ready-btn">
+        <span>I'M READY</span>
+        <span class="text-arrow forward-arrow"
+              aria-hidden="true">⬅</span>
+      </button>
+
+      <p class="supporting-text">
+        Or at least you think you are.
+      </p>
+
+    </section>
+
+
+    <!-- CARD 02 -->
+    <section id="challenge-2" class="screen">
+
+      <p class="eyebrow">CARD 02 / INDECISION</p>
+
+      <h2>DON'T OVERTHINK IT.</h2>
+
+      <p class="body-copy">
+        We can make suggestions.
+        Whether you trust us is your problem.
+      </p>
+
+      <div class="interaction-panel">
+
+        <div class="advice-header">
+          <span>OUR ADVICE</span>
+
+          <span class="changing-indicator">
+            <span class="indicator-dot"></span>
+            SUBJECT TO CHANGE
+          </span>
+        </div>
+
+        <p id="advice-2"
+           class="dynamic-message centered-message"
+           aria-live="off">
+          Two buttons. Pick one.
+        </p>
+
+        <div class="advice-progress">
+          <div class="advice-progress-fill"></div>
+        </div>
+
+        <p class="choice-prompt">
+          So, what's it going to be?
+        </p>
+
+        <div class="choice-buttons">
+
+          <button class="choice-btn yellow-choice"
+                  data-choice="yellow">
+            <span>DO WHAT YOU WANT</span>
+            <small>YELLOW</small>
+          </button>
+
+          <button class="choice-btn gray-choice"
+                  data-choice="gray">
+            <span>PLAY IT SAFE</span>
+            <small>GRAY</small>
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CARD 03 -->
+    <section id="challenge-3" class="screen">
+
+      <p class="eyebrow">CARD 03 / INDECISION</p>
+
+      <h2>SECOND THOUGHTS?</h2>
+
+      <p class="body-copy">
+        One decision. Two possibilities.
+        Surely you know what you're doing.
+      </p>
+
+      <div class="interaction-panel">
+
+        <p class="panel-label">YOUR DECISION</p>
+
+        <p id="advice-3"
+           class="dynamic-message centered-message"
+           aria-live="polite">
+          Pick one. Trust your instincts.
+        </p>
+
+        <div class="choice-buttons">
+
+          <button class="choice-btn gray-choice"
+                  data-option="certain">
+            <span>I'M SURE</span>
+            <small>PROBABLY</small>
+          </button>
+
+          <button class="choice-btn gray-choice"
+                  data-option="unknown">
+            <span>I HAVE NO IDEA</span>
+            <small>BUT LET'S PRETEND</small>
+          </button>
+
+        </div>
+
+        <div id="second-thoughts"
+             class="second-thoughts" hidden>
+
+          <p id="second-thoughts-copy">
+            That felt right, didn't it?
+          </p>
+
+          <div class="decision-actions">
+
+            <button id="change-btn" class="secondary-btn">
+              CHANGE MY MIND
+            </button>
+
+            <button id="confirm-btn" class="primary-btn">
+              <span>KEEP MY CHOICE</span>
+              <span class="text-arrow forward-arrow"
+                    aria-hidden="true">⬅</span>
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+    </section>
+
+
+    <!-- PERSONALIZED REACTION -->
+    <section id="reaction" class="screen">
+
+      <p class="eyebrow">DECISION RECORDED</p>
+
+      <h2 id="reaction-title">INTERESTING CHOICE.</h2>
+
+      <p id="reaction-copy" class="body-copy"></p>
+
+      <div class="reaction-box">
+
+        <p class="panel-label">OUR ASSESSMENT</p>
+
+        <p id="reaction-assessment"></p>
+
+      </div>
+
+      <button class="primary-btn" id="continue-btn">
+        <span>CONTINUE</span>
+        <span class="text-arrow forward-arrow"
+              aria-hidden="true">⬅</span>
+      </button>
+
+    </section>
+
+
+    <!-- ======================================
+         IMPATIENCE — CARD SELECTION
+    ====================================== -->
+
+    <section id="impatience-selection" class="screen imp-screen">
+
+      <p class="eyebrow">YOUR NEXT DECISION</p>
+
+      <h2>THIS SHOULD BE QUICK.</h2>
+
+      <p class="body-copy">
+        Two cards. Pick one. We promise nothing.
+      </p>
+
+      <div class="card-options">
+
+        <button
+          class="card-option imp-card"
+          data-imp-card="4"
+          type="button"
+        >
+          <span class="option-category">IMPATIENCE</span>
+          <span class="option-number">04</span>
+          <span class="option-title">DON'T MISS THIS ONE</span>
+          <span class="text-arrow forward-arrow option-arrow"
+                aria-hidden="true">⬅</span>
+        </button>
+
+        <button
+          class="card-option imp-card"
+          data-imp-card="5"
+          type="button"
+        >
+          <span class="option-category">IMPATIENCE</span>
+          <span class="option-number">05</span>
+          <span class="option-title">ALMOST THERE</span>
+          <span class="text-arrow forward-arrow option-arrow"
+                aria-hidden="true">⬅</span>
+        </button>
+
+      </div>
+
+      <p class="supporting-text selection-note">
+         Why are you still thinking about it?
+      </p>
+
+    </section>
+
+
+    <!-- ======================================
+         IMPATIENCE — READ PHYSICAL CARD
+    ====================================== -->
+
+    <section id="impatience-ready" class="screen imp-screen">
+
+      <p class="eyebrow">IMPATIENCE</p>
+
+      <h2 id="imp-ready-number">CARD 04</h2>
+
+      <p class="subtitle" id="imp-ready-title">
+        DON'T MISS THIS ONE.
+      </p>
+
+      <div class="small-rule"></div>
+
+      <p class="body-copy ready-copy">
+        Read your card first. We'll be right here.
+      </p>
+
+      <button
+        class="primary-btn"
+        id="imp-ready-btn"
+        type="button"
+      >
+        <span>I'M READY</span>
+        <span class="text-arrow forward-arrow"
+              aria-hidden="true">⬅</span>
+      </button>
+
+      <p class="supporting-text">
+        Good. You're going to need that confidence.
+      </p>
+
+    </section>
+
+
+    <!-- ======================================
+         CARD 04 — DON'T MISS THIS ONE
+    ====================================== -->
+
+    <section id="imp-challenge-4" class="screen imp-screen">
+
+      <p class="eyebrow">IMPATIENCE / CARD 04</p>
+
+      <h2>DON'T MISS THIS ONE.</h2>
+
+      <p class="body-copy">
+        Wait for it to turn yellow, then click. Quite simple, isn't it?
+      </p>
+
+      <div class="interaction-panel imp-challenge-area">
+
+        <p
+          class="imp-status"
+          id="imp04-status"
+          aria-live="polite"
+        >
+          NOT YET.
+        </p>
+
+        <button
+          class="imp-timing-button"
+          id="imp04-button"
+          type="button"
+        >
+          CLICK ME
+        </button>
+
+        <p
+          class="imp-error"
+          id="imp04-error"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+      </div>
+
+      <p class="supporting-text" id="imp04-note">
+        We're getting there. Or you think we are
+      </p>
+
+    </section>
+
+
+    <!-- ======================================
+         CARD 05 — ALMOST THERE
+    ====================================== -->
+
+    <section id="imp-challenge-5" class="screen imp-screen">
+
+      <p class="eyebrow">IMPATIENCE / CARD 05</p>
+
+      <h2>ALMOST THERE.</h2>
+
+      <p class="body-copy">
+          Wait for the loading bar to reach 100%.
+  This shouldn't really take long.
+      </p>
+
+      <div class="interaction-panel imp-challenge-area imp-loading-area">
+
+        <p
+          class="imp-status"
+          id="imp05-status"
+          aria-live="polite"
+        >
+          Loading...
+        </p>
+
+        <div class="imp-loading-meta">
+          <span>PROGRESS</span>
+          <span id="imp05-percent">0%</span>
+        </div>
+
+        <div
+          class="imp-loading-track"
+          id="imp05-track"
+          role="progressbar"
+          aria-label="Loading progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div
+            class="imp-loading-fill"
+            id="imp05-fill"
+          ></div>
+        </div>
+
+        <!--
+          CONTINUE becomes yellow at 100%.
+          The player holds this same button
+          for three seconds to proceed.
+        -->
+
+        <button
+          class="primary-btn imp-continue"
+          id="imp05-continue"
+          type="button"
+          disabled
+        >
+          <span
+            class="imp-continue-fill"
+            id="imp05-continue-fill"
+            aria-hidden="true"
+          ></span>
+
+          <span class="imp-continue-label">
+            <span>CONTINUE</span>
+            <span class="text-arrow forward-arrow"
+                  aria-hidden="true">⬅</span>
+          </span>
+        </button>
+
+        <p
+          class="imp-loading-comment"
+          id="imp05-comment"
+          aria-live="polite"
+        >
+          Any second now.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================
+         IMPATIENCE — PERSONALIZED RESULT
+    ====================================== -->
+
+    <section id="imp-reaction" class="screen imp-screen">
+
+      <p class="eyebrow">CHALLENGE COMPLETED</p>
+
+      <h2 id="imp-reaction-title">FINALLY.</h2>
+
+      <p
+        id="imp-reaction-copy"
+        class="body-copy"
+      ></p>
+
+      <div class="reaction-box">
+
+        <p class="panel-label">OUR ASSESSMENT</p>
+
+        <p id="imp-reaction-assessment"></p>
+
+      </div>
+
+      <button
+        class="primary-btn"
+        id="imp-result-next"
+        type="button"
+      >
+        <span>CONTINUE</span>
+        <span class="text-arrow forward-arrow"
+              aria-hidden="true">⬅</span>
+      </button>
+
+    </section>
+
+<!-- ======================================
+         OVERWHELM — CARD SELECTION
+    ====================================== -->
+
+    <section id="overwhelm-selection" class="screen ow-screen">
+
+      <p class="eyebrow">YOUR NEXT DECISION</p>
+
+      <h2>THINK YOU CAN KEEP UP?</h2>
+
+      <p class="body-copy">
+  Two cards. Surely you can handle this.
+</p>
+
+      <div class="card-options">
+
+        <button class="card-option" data-ow-card="6" type="button">
+          <span class="option-category">OVERWHELM</span>
+          <span class="option-number">06</span>
+          <span class="option-title">EASY ENOUGH, RIGHT?</span>
+          <span class="text-arrow forward-arrow option-arrow"
+                aria-hidden="true">⬅</span>
+        </button>
+
+        <button class="card-option" data-ow-card="7" type="button">
+          <span class="option-category">OVERWHELM</span>
+          <span class="option-number">07</span>
+          <span class="option-title">KEEP UP, WILL YOU?</span>
+          <span class="text-arrow forward-arrow option-arrow"
+                aria-hidden="true">⬅</span>
+        </button>
+
+      </div>
+
+      <p class="supporting-text selection-note">
+        Take your pick. We'll deal with the chaos.
+      </p>
+
+    </section>
+
+
+    <!-- ======================================
+         OVERWHELM — READ YOUR CARD
+    ====================================== -->
+
+    <section id="overwhelm-ready" class="screen ow-screen">
+
+      <p class="eyebrow">OVERWHELM</p>
+
+      <h2 id="ow-ready-number">CARD 06</h2>
+
+      <p class="subtitle" id="ow-ready-title">
+        EASY ENOUGH, RIGHT?
+      </p>
+
+      <div class="small-rule"></div>
+
+      <p class="body-copy ready-copy">
+  Read your card first.
+  Then tell us when you're ready.
+</p>
+
+      <button class="primary-btn" id="ow-ready-btn" type="button">
+        <span>I'M READY</span>
+        <span class="text-arrow forward-arrow"
+              aria-hidden="true">⬅</span>
+      </button>
+
+     <p class="supporting-text">
+  You'll need it.
+</p>
+
+    </section>
+
+
+    <!-- ======================================
+         CARD 06 — EASY ENOUGH, RIGHT?
+    ====================================== -->
+
+    <section id="ow-challenge-6" class="screen ow-screen">
+
+      <p class="eyebrow">OVERWHELM / CARD 06</p>
+
+      <h2>EASY ENOUGH, RIGHT?</h2>
+
+      
+<p class="ow-pre-instruction" id="ow06-pre-instruction">
+  <span class="ow-pre-instruction-label">INSTRUCTION:</span>
+  <span>Click every glowing button before time runs out. Miss one, start over.</span>
+</p>
+
+
+
+    <button
+  class="primary-btn"
+  id="ow06-start-btn"
+  type="button"
+>
+  <span>START CHALLENGE</span>
+  <span class="text-arrow forward-arrow" aria-hidden="true">⬅</span>
+</button>
+
+      <div class="interaction-panel ow06-panel" id="ow06-panel" hidden>
+
+       <div class="ow-panel-heading">
+  <span id="ow06-count"></span>
+</div>
+
+        <p class="ow-status" id="ow06-status" aria-live="polite">
+          Keep your eyes open.
+        </p>
+
+        <div
+          id="ow06-grid"
+          class="ow-button-grid"
+          aria-label="Glowing button challenge">
+        </div>
+
+        <p
+          class="ow-feedback"
+          id="ow06-feedback"
+          aria-live="polite">
+        </p>
+
+        <button
+          class="primary-btn"
+          id="ow06-continue"
+          type="button"
+          disabled>
+          <span>CONTINUE</span>
+          <span class="text-arrow forward-arrow"
+                aria-hidden="true">⬅</span>
+        </button>
+
+      </div>
+
+    </section>
+
+
+    
+<!-- ======================================
+     CARD 07 — KEEP UP, WILL YOU?
+====================================== -->
+
+<section id="ow-challenge-7" class="screen ow-screen">
+
+  <p class="eyebrow">OVERWHELM / CARD 07</p>
+
+  <h2>KEEP UP, WILL YOU?</h2>
+
+<p class="ow-pre-instruction" id="ow07-pre-instruction">
+  <span class="ow-pre-instruction-label">INSTRUCTION:</span>
+  <span>You're gonna see instructions on the screen. Read them carefully. Remember what you see.</span>
+</p>
+
+  <button
+    class="primary-btn"
+    id="ow07-start-btn"
+    type="button"
+  >
+    <span>START CHALLENGE</span>
+    <span class="text-arrow forward-arrow"
+          aria-hidden="true">⬅</span>
+  </button>
+
+  <div
+    class="interaction-panel ow07-panel"
+    id="ow07-panel"
+    hidden
+  >
+
+    <div class="ow-panel-heading">
+      <span id="ow07-phase-label">
+        INCOMING INSTRUCTIONS
+      </span>
+      <span id="ow07-counter">01 / 12</span>
+    </div>
+
+    <div class="ow07-display" id="ow07-display">
+      <p
+        id="ow07-instruction"
+        class="dynamic-message centered-message"
+        aria-live="off"
+      >
+        Pay attention.
+      </p>
+    </div>
+
+    <div id="ow07-answer-area" hidden>
+
+      <p class="ow07-question">
+        THE FIRST FIVE. IN THE RIGHT ORDER.
+      </p>
+
+      <p class="ow07-sort-help">
+        Drag the instructions into the numbered boxes,
+        or tap an instruction and then a box.
+      </p>
+
+      <div
+        id="ow07-slots"
+        class="ow07-slots"
+        aria-label="Five numbered sequence boxes"
+      ></div>
+
+      <p class="ow07-bank-title">
+        YOUR INSTRUCTIONS
+      </p>
+
+      <div
+        id="ow07-bank"
+        class="ow07-bank"
+        aria-label="Shuffled instruction boxes"
+      ></div>
+
+      
+<button
+  id="ow07-check"
+  class="primary-btn"
+  type="button"
+  disabled
+>
+  <span>CHECK ORDER</span>
+  <span class="text-arrow forward-arrow"
+        aria-hidden="true">⬅</span>
+</button>
+
+<p
+  id="ow07-feedback"
+  class="ow-feedback"
+  aria-live="polite"
+></p>
+
+<p
+  id="ow07-hint"
+  class="ow07-hint"
+  aria-live="polite"
+></p>
+
+</div>
+
+    <!-- Animated success appears only after a correct sequence -->
+
+    <div
+      id="ow07-success"
+      class="ow07-success"
+      hidden
+    >
+
+      <div class="ow07-success-check" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+
+          <circle
+            class="ow07-check-circle"
+            cx="50"
+            cy="50"
+            r="43"
+          />
+
+          <path
+            class="ow07-check-path"
+            d="M27 51 L43 66 L74 34"
+          />
+
+        </svg>
+      </div>
+
+
+
+<h2>WELL, LOOK AT THAT.</h2>
+
+<p
+  id="ow07-result-copy"
+  class="body-copy ow07-result-copy"
+></p>
+
+<div class="reaction-box ow07-result-assessment">
+  <p class="panel-label">OUR ASSESSMENT</p>
+  <p id="ow07-result-assessment"></p>
+</div>
+
+
+      <button
+        class="primary-btn"
+        id="ow07-continue"
+        type="button"
+        hidden
+        disabled
+      >
+        <span>CONTINUE</span>
+        <span class="text-arrow forward-arrow"
+              aria-hidden="true">⬅</span>
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================================
+     OVERWHELM — RESULT SCREEN
+====================================== -->
+
+<section id="ow-reaction" class="screen ow-screen">
+
+  <p class="eyebrow">CHALLENGE COMPLETED</p>
+
+  <h2 id="ow-reaction-title">FEELING OVERWHELMED YET?</h2>
+
+  <p class="body-copy" id="ow-reaction-copy"></p>
+
+  <div class="reaction-box">
+
+    <p class="panel-label">OUR ASSESSMENT</p>
+
+    <p id="ow-reaction-assessment"></p>
+
+  </div>
+
+  <button
+    class="primary-btn"
+    id="ow-result-next"
+    type="button"
+  >
+    <span>CONTINUE</span>
+    <span class="text-arrow forward-arrow"
+          aria-hidden="true">⬅</span>
+  </button>
+
+</section>
+
+
+    <!-- CARD 07 and its existing content -->
+<!-- OVERWHELM RESULT and its existing content -->
+
+<!-- ======================================
+     PRESSURE — CARD SELECTION
+====================================== -->
+
+<section id="pressure-selection" class="screen pr-screen">
+  <p class="eyebrow">YOUR NEXT DECISION</p>
+  <h2>FEELING THE PRESSURE ALREADY?</h2>
+  <p class="body-copy">Two cards. Pick one. No pressure. No judgment.</p>
+  <div class="card-options">
+    <button class="card-option" data-pr-card="8" type="button">
+      <span class="option-category">PRESSURE</span>
+      <span class="option-number">08</span>
+      <span class="option-title">SURE ABOUT THAT?</span>
+      <span class="text-arrow forward-arrow option-arrow" aria-hidden="true">⬅</span>
+    </button>
+    <button class="card-option" data-pr-card="9" type="button">
+      <span class="option-category">PRESSURE</span>
+      <span class="option-number">09</span>
+      <span class="option-title">NO PRESSURE, OBVIOUSLY.</span>
+      <span class="text-arrow forward-arrow option-arrow" aria-hidden="true">⬅</span>
+    </button>
+  </div>
+  <p class="supporting-text selection-note">Take your time. But not too much.</p>
+</section>
+
+<!-- ======================================
+     PRESSURE — READ YOUR CARD
+====================================== -->
+
+<section id="pressure-ready" class="screen pr-screen">
+  <p class="eyebrow">PRESSURE</p>
+  <h2 id="pr-ready-number">CARD 08</h2>
+  <p class="subtitle" id="pr-ready-title">SURE ABOUT THAT?</p>
+  <div class="small-rule"></div>
+  <p class="body-copy ready-copy">Read your card first. Then tell us when you're ready.</p>
+  <button class="primary-btn" id="pr-ready-btn" type="button">
+    <span>I'M READY</span>
+    <span class="text-arrow forward-arrow" aria-hidden="true">⬅</span>
+  </button>
+  <p class="supporting-text">No pressure. Obviously.</p>
+</section>
+
+<!-- ======================================
+     CARD 08 — SURE ABOUT THAT?
+====================================== -->
+
+<section id="pr-challenge-8" class="screen pr-screen">
+  <p class="eyebrow">PRESSURE / CARD 08</p>
+  <h2>SURE ABOUT THAT?</h2>
+
+<p class="pr-instruction">
+  <span class="pr-instruction-label">INSTRUCTION:</span>
+  Make a choice, find it, and click it before time runs out.
+</p>
+
+  <div id="pr08-pick" class="interaction-panel pr-panel">
+    <p class="panel-label">PICK ONE. REMEMBER IT.</p>
+    <div class="pr-two-options">
+      <button class="pr-option" data-pr08-direction="SPEAK UP" type="button">SPEAK UP</button>
+      <button class="pr-option" data-pr08-direction="STAY QUIET" type="button">STAY QUIET</button>
+    </div>
+  </div>
+
+  <div id="pr08-game" class="interaction-panel pr-panel" hidden>
+    <div class="pr-meta">
+      <span id="pr08-round">ROUND 1 / 3</span>
+      <span id="pr08-time">6.0s</span>
+    </div>
+    <div class="pr-progress-track"><div id="pr08-timebar" class="pr-progress-fill"></div></div>
+    <p id="pr08-heckle" class="pr-headline" aria-live="polite"></p>
+    
+    <div id="pr08-grid" class="pr08-grid" aria-label="Find your original choice"></div>
+    <p id="pr08-feedback" class="pr-feedback" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- ======================================
+     CARD 09 — NO PRESSURE, OBVIOUSLY.
+====================================== -->
+
+<section id="pr-challenge-9" class="screen pr-screen">
+  <p class="eyebrow">PRESSURE / CARD 09</p>
+  <h2>NO PRESSURE, OBVIOUSLY.</h2>
+
+<p class="pr-instruction">
+  <span class="pr-instruction-label">INSTRUCTION:</span>
+  Pick a direction, drag the marker toward your side, and hold on before it pulls back.
+</p>
+
+ 
+<div id="pr09-pick" class="interaction-panel pr-panel">
+  <p class="panel-label">PICK YOUR DIRECTION</p>
+
+  <div class="pr-two-options">
+
+    <button
+      class="pr-option"
+      data-pr09-direction="LEFT"
+      type="button"
+    >
+      LEFT
+      <span class="text-arrow" aria-hidden="true">⬅</span>
+    </button>
+
+    <button
+      class="pr-option"
+      data-pr09-direction="RIGHT"
+      type="button"
+    >
+      RIGHT
+      <span class="text-arrow forward-arrow" aria-hidden="true">⬅</span>
+    </button>
+
+  </div>
+</div>
+
+
+ <div id="pr09-game" class="interaction-panel pr-panel" hidden>
+
+  <div class="pr-meta">
+    <span>HOLD YOUR GROUND</span>
+    <span id="pr09-time">12.0s</span>
+  </div>
+
+  <p
+    id="pr09-heckle"
+    class="pr-headline"
+    aria-live="polite"
+  ></p>
+
+  <div
+    id="pr09-track"
+    class="pr09-track"
+    role="group"
+    aria-label="Drag the marker toward your chosen direction"
+  >
+    <span class="pr09-left">LEFT</span>
+    <span class="pr09-right">RIGHT</span>
+
+    <div class="pr09-center"></div>
+
+    <div
+      id="pr09-puck"
+      class="pr09-puck"
+      role="slider"
+      tabindex="0"
+      aria-label="Pressure marker"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="50"
+    ></div>
+  </div>
+
+
+  <button
+    id="pr09-push"
+    class="primary-btn pr09-push"
+    type="button"
+    disabled
+  >
+    <span id="pr09-push-label">PUSH BACK</span>
+    <span
+      id="pr09-arrow"
+      class="text-arrow forward-arrow"
+      aria-hidden="true"
+    >⬅</span>
+  </button>
+
+  <p
+    id="pr09-feedback"
+    class="pr-feedback"
+    aria-live="polite"
+  ></p>
+
+</div>
+</section>
+
+<!-- ======================================
+     PRESSURE — PERSONALIZED ASSESSMENT
+====================================== -->
+
+<section id="pr-reaction" class="screen pr-screen">
+  <p class="eyebrow">CHALLENGE COMPLETED</p>
+  <h2 id="pr-reaction-title">YOU STOOD YOUR GROUND.</h2>
+  <p id="pr-reaction-copy" class="body-copy"></p>
+  <div class="reaction-box">
+    <p class="panel-label">OUR ASSESSMENT</p>
+    <p id="pr-reaction-assessment"></p>
+  </div>
+  <button id="pr-result-next" class="primary-btn" type="button">
+    <span>CONTINUE</span>
+    <span class="text-arrow forward-arrow" aria-hidden="true">⬅</span>
+  </button>
+</section>
+
+
+<!-- ======================================
+     CHECKING IN — CARD 11
+====================================== -->
+
+
+<!-- ======================================
+     CHECKING IN — READ YOUR CARD
+====================================== -->
+
+<section id="checking-preview" class="screen pr-screen">
+
+  <p class="eyebrow">CHECKING IN</p>
+
+  <h2>CARD 10</h2>
+
+  <p class="subtitle">HOW ARE WE FEELING?</p>
+
+  <div class="small-rule"></div>
+
+  <p class="body-copy ready-copy">
+    Read your card first. You might need a moment to process your feelings.
+  </p>
+
+  <button
+    id="check-ready-btn"
+    class="primary-btn"
+    type="button"
+  >
+    <span>I'M READY</span>
+    <span
+      class="text-arrow forward-arrow"
+      aria-hidden="true"
+    >⬅</span>
+  </button>
+
+  <p class="supporting-text">
+    Don't worry. We can handle the truth.
+  </p>
+
+</section>
+
+
+<!-- ======================================
+     CHECKING IN — MOOD INTERACTION
+====================================== -->
+
+<section id="checking-mood" class="screen check-screen">
+
+  <p class="eyebrow">CHECKING IN / CARD 10</p>
+
+  <h2>HOW ARE WE FEELING?</h2>
+
+  <p class="body-copy">
+    We know it's been a lot. Tell us how you're holding up.
+  </p>
+
+  <!-- MAIN MOOD PANEL -->
+
+  <div class="check-panel">
+
+    <p class="panel-label">
+      DRAG THE SLIDER TO RATE YOUR CURRENT MOOD
+    </p>
+
+    <!-- CHANGING EMOJI AND LABEL -->
+
+    <div class="check-mood-display" aria-live="polite">
+
+      
+<img
+  id="check-emoji"
+  class="check-emoji"
+  src="mood-icons/03_questioning_things.png"
+  alt="Questioning Things mood"
+/>
+
+
+      <p id="check-mood-name" class="check-mood-name">
+        QUESTIONING THINGS
+      </p>
+
+    </div>
+
+    <!-- SLIDER -->
+
+    <div class="check-slider-wrap">
+
+      <input
+        type="range"
+        id="check-slider"
+        class="check-slider"
+        min="1"
+        max="5"
+        step="1"
+        value="3"
+        aria-label="Rate your mood from most exhausted to happiest"
+      >
+
+      <div class="check-numbers" aria-hidden="true">
+        <span>1</span>
+        <span>2</span>
+        <span>3</span>
+        <span>4</span>
+        <span>5</span>
+      </div>
+
+      <div class="check-scale-labels">
+        <span>Most exhausted</span>
+        <span>Happiest</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- SARCASTIC RESPONSE -->
+
+  <div class="check-response-box" aria-live="polite">
+
+    <p id="check-response">
+      Questioning everything? Good. You probably should.
+    </p>
+
+  </div>
+
+  <!-- CONFIRM SELECTED MOOD -->
+
+  <button
+    id="check-confirm"
+    class="primary-btn"
+    type="button"
+  >
+    <span>CONFIRM MY MOOD</span>
+    <span
+      class="text-arrow forward-arrow"
+      aria-hidden="true"
+    >⬅</span>
+  </button>
+
+  <!-- CONTINUE AFTER EMOJI ANIMATION -->
+
+  <button
+    id="check-continue"
+    class="primary-btn"
+    type="button"
+    hidden
+  >
+    <span>CONTINUE</span>
+    <span
+      class="text-arrow forward-arrow"
+      aria-hidden="true"
+    >⬅</span>
+  </button>
+
+  <!-- FLOATING EMOJIS -->
+
+
+
+</section>
+
+
+
+
+<!-- ==========================================
+     FINAL EVALUATION + CLASSIFICATION
+========================================== -->
+
+<section id="ending-assigned" class="screen end-screen">
+
+  <!-- LOADING SCREEN INTRO -->
+
+  <div id="end-evaluation-intro">
+
+    <p class="eyebrow">FINAL EVALUATION</p>
+
+    <h2>WE'VE MADE OUR DECISION.</h2>
+
+    <p class="body-copy">
+      Every choice. Every hesitation.
+      All carefully recorded.
+    </p>
+
+  </div>
+
+
+  <!-- ANALYSIS LOADING -->
+
+  <div id="end-analysis" class="end-panel" aria-live="polite">
+
+    <p class="panel-label">
+      REVIEWING YOUR BEHAVIOR
+    </p>
+
+    <p id="end-analysis-message" class="end-progress-message">
+      Reviewing your decisions...
+    </p>
+
+    <div
+      id="end-progress-track"
+      class="end-progress-track"
+      role="progressbar"
+      aria-label="Analyzing decisions"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    >
+      <div
+        id="end-progress-fill"
+        class="end-progress-fill"
+      ></div>
+    </div>
+
+    <div class="end-progress-meta">
+      <span id="end-analysis-step">01 / 04</span>
+      <span id="end-progress-percent">0%</span>
+    </div>
+
+  </div>
+
+
+  <!-- REVEAL BUTTON -->
+
+  <button
+    id="end-reveal-btn"
+    class="primary-btn end-reveal-button"
+    type="button"
+    hidden
+  >
+    <span>REVEAL OUR DECISION</span>
+
+    <span class="text-arrow forward-arrow"
+          aria-hidden="true">⬅</span>
+  </button>
+
+
+  <!-- CLASSIFICATION RESULT -->
+
+  <div id="end-reveal-result" class="end-reveal-result" hidden>
+
+    <p class="end-kicker">
+      YOUR CLASSIFICATION
+    </p>
+
+    <h2 id="end-classification">
+      DEFIANT
+    </h2>
+
+    <p
+      id="end-classification-copy"
+      class="body-copy"
+    ></p>
+
+    <div class="small-rule"></div>
+
+    <p class="end-kicker">
+      YOUR ASSIGNED CARD
+    </p>
+
+    <h2 id="end-card-number">
+      CARD 12
+    </h2>
+
+    <p class="body-copy ready-copy">
+      Read your card first.
+      You'll know what we're talking about.
+    </p>
+
+    <button
+      id="end-ready-btn"
+      class="primary-btn"
+      type="button"
+    >
+      <span>I'M READY</span>
+
+      <span class="text-arrow forward-arrow"
+            aria-hidden="true">⬅</span>
+    </button>
+
+    <p
+      id="end-card-note"
+      class="supporting-text"
+    ></p>
+
+  </div>
+
+</section>
+
+
+<!-- ==========================================
+     CARD 11 — COMPLIANT INTERACTION
+========================================== -->
+
+
+<!-- ==========================================
+     CARD 11 — COMPLIANT INTERACTION
+========================================== -->
+
+<section id="ending-compliant" class="screen end-screen">
+
+  <p class="eyebrow">COMPLIANT / CARD 11</p>
+
+  <h2>JUST FOLLOW ALONG.</h2>
+
+  <p class="body-copy">
+    You've followed instructions so far.
+    Just one more to go, we promise.
+  </p>
+
+  <div class="end-panel end-interaction">
+
+
+    <p class="end-panel-copy">
+      Check the boxes that apply.
+    </p>
+
+    <label class="end-check-row">
+      <input class="end-compliant-check" type="checkbox">
+      <span>
+        I trusted the system more than my own judgment.
+      </span>
+    </label>
+
+    <label class="end-check-row">
+      <input class="end-compliant-check" type="checkbox">
+      <span>
+        I followed instructions even when they made no sense.
+      </span>
+    </label>
+
+    <label class="end-check-row">
+      <input class="end-compliant-check" type="checkbox">
+      <span>
+        I felt pressured to make certain choices.
+      </span>
+    </label>
+
+    <label class="end-check-row">
+      <input class="end-compliant-check" type="checkbox">
+      <span>
+        I realized how easily even the smallest choices can make me second-guess myself.
+      </span>
+    </label>
+
+    <label class="end-check-row">
+      <input class="end-compliant-check" type="checkbox">
+      <span>
+            Quite surprising but I actually enjoyed being told what to do.
+      </span>
+    </label>
+
+  </div>
+
+  <button
+    id="end-compliant-next"
+    class="primary-btn"
+    type="button"
+  >
+    <span>VIEW MY SCORE</span>
+    <span class="text-arrow forward-arrow"
+          aria-hidden="true">⬅</span>
+  </button>
+
+</section>
+
+
+<!-- ==========================================
+     CARD 12 — DEFIANT INTERACTION
+========================================== -->
+
+<section id="ending-defiant" class="screen end-screen">
+
+  <p class="eyebrow">DEFIANT / CARD 12</p>
+
+  <h2>GO AHEAD. DECIDE FOR YOURSELF.</h2>
+
+  <p class="body-copy">
+    You've questioned us all along.
+    Here's your final chance.
+  </p>
+
+
+  <!-- THREE-QUESTION INTERACTION -->
+
+  <div class="end-panel end-interaction">
+
+    <div class="end-question-header">
+
+      <p class="panel-label">
+        FINAL STATEMENT
+      </p>
+
+      <span id="end-question-counter">
+        01 / 03
+      </span>
+
+    </div>
+
+
+    <!-- CHANGING QUESTION -->
+
+    <p
+      id="end-statement"
+      class="end-statement"
+      aria-live="polite"
+    >
+      I made my own choices throughout this game.
+    </p>
+
+
+    <!-- AGREE / DISAGREE -->
+
+    <div
+      class="end-answer-options"
+      role="group"
+      aria-label="Do you agree or disagree?"
+    >
+
+      <button
+        class="end-answer-btn"
+        data-end-answer="AGREE"
+        type="button"
+        aria-pressed="false"
+      >
+        AGREE
+      </button>
+
+      <button
+        class="end-answer-btn"
+        data-end-answer="DISAGREE"
+        type="button"
+        aria-pressed="false"
+      >
+        DISAGREE
+      </button>
+
+    </div>
+
+
+    <!-- SARCASTIC RESPONSE -->
+
+    <p
+      id="end-defiant-feedback"
+      class="end-feedback"
+      aria-live="polite"
+    >
+      Make your choice.
+    </p>
+
+  </div>
+
+
+  <!-- NEXT / VIEW SCORE -->
+
+  <button
+    id="end-defiant-next"
+    class="primary-btn"
+    type="button"
+    disabled
+  >
+    <span id="end-defiant-next-label">
+      NEXT
+    </span>
+
+    <span class="text-arrow forward-arrow"
+          aria-hidden="true">⬅</span>
+  </button>
+
+</section>
+
+
+
+<!-- ==========================================
+     YOUR OBEDIENCE REPORT
+========================================== -->
+
+<section id="obedience-report" class="screen end-screen">
+
+<p class="eyebrow">CHALLENGE COMPLETED</p>
+
+<h2>YOUR SCORE ANALYSIS.</h2>
+
+<p class="body-copy">
+  An official assessment of your questionable decisions.
+</p>
+
+  <div class="end-report">
+
+    <div class="end-report-header">
+      <span>FINAL ASSESSMENT</span>
+    </div>
+
+    <div class="end-report-scores">
+
+      <div>
+        <p class="end-report-label">OBEDIENCE SCORE</p>
+        <p id="end-report-score" class="end-score">--/100</p>
+      </div>
+
+      <div>
+        <p class="end-report-label">CLASSIFICATION</p>
+        <p id="end-report-class" class="end-report-class">--</p>
+      </div>
+
+    </div>
+
+    <div class="end-report-rule"></div>
+
+    <p class="end-report-label recorded-behavior-label">
+  YOUR RECORDED BEHAVIOR
+</p>
+
+    <div class="end-report-row">
+      <span>INDECISION</span>
+      <span id="end-report-indecision">--</span>
+    </div>
+
+    <div class="end-report-row">
+      <span>IMPATIENCE</span>
+      <span id="end-report-impatience">--</span>
+    </div>
+
+    <div class="end-report-row">
+      <span>OVERWHELM</span>
+      <span id="end-report-overwhelm">--</span>
+    </div>
+
+    <div class="end-report-row">
+      <span>PRESSURE</span>
+      <span id="end-report-pressure">--</span>
+    </div>
+
+    
+<div class="end-report-row">
+  <span>CURRENT MOOD</span>
+
+  <span class="end-report-mood-wrap">
+    <img
+      id="end-report-mood-image"
+      class="end-report-mood-image"
+      src="mood-icons/03_questioning_things.png"
+      alt=""
+      hidden
+    >
+
+    <span id="end-report-mood">--</span>
+  </span>
+</div>
+
+
+    <div class="end-report-rule"></div>
+
+    <p class="end-report-label">
+      YOUR FINAL RESPONSE
+    </p>
+
+    <p
+      id="end-report-response"
+      class="end-report-text"
+    ></p>
+
+    <div class="end-report-rule"></div>
+
+    <p class="end-report-label">
+      OUR FINAL ASSESSMENT
+    </p>
+
+    <p
+      id="end-report-assessment"
+      class="end-report-text"
+    ></p>
+
+  </div>
+
+  <button
+    id="end-report-next"
+    class="primary-btn"
+    type="button"
+  >
+    <span>FINISH GAME</span>
+    <span class="text-arrow forward-arrow"
+          aria-hidden="true">⬅</span>
+  </button>
+
+</section>
+
+
+<!-- ==========================================
+     END OF GAME
+========================================== -->
+
+<section id="game-complete" class="screen end-screen">
+
+  <div
+    id="end-complete-mark"
+    class="end-complete-mark"
+    aria-hidden="true"
+  >
+
+    <svg viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="44"/>
+      <path d="M26 51 L43 67 L75 34"/>
+    </svg>
+
+  </div>
+
+  <p class="eyebrow">CHALLENGE COMPLETE</p>
+
+  <h2>END OF GAME.</h2>
+
+  <p class="body-copy">
+    You've officially reached the end.
+    Thanks for playing along.
+  </p>
+
+  
+<p class="end-closing-line">
+  You've made your choices. Or so you thought.
+</p>
+
+  <button
+    id="end-play-again"
+    class="primary-btn"
+    type="button"
+  >
+    <span>PLAY AGAIN</span>
+    <span class="text-arrow forward-arrow"
+          aria-hidden="true">⬅</span>
+  </button>
+
+</section>
+
+
+  </main>
+
+  <div
+    id="check-emoji-rain"
+    class="check-emoji-rain"
+    aria-hidden="true"
+  ></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <span>YOU HAVE NO CHOICE</span>
+    <span>A GAME OF FALSE FREEDOM</span>
+  </footer>
+
+</body>
+</html>

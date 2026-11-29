@@ -1,0 +1,2869 @@
+
+/* ==========================================
+   YOU HAVE NO CHOICE — COMPLETE STYLESHEET
+========================================== */
+
+:root {
+  --yellow: #FCED56;
+  --gray: #41423D;
+  --white: #F5F5F0;
+  --muted: #D3D3CA;
+  --line: rgba(252,237,86,.28);
+  --heading: "Bebas Neue", Impact, sans-serif;
+  --subheading: "Acumen", Arial, sans-serif;
+  --body: "Avenir", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { height: 100%; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--gray);
+  color: var(--yellow);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+/* NAVIGATION */
+
+.site-header {
+  height: 61px; min-height: 61px; padding: 0 6%;
+  display: flex; justify-content: space-between;
+  align-items: center; border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.back-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: transparent; border: none; color: var(--yellow);
+  font-family: var(--subheading); font-size: 13px;
+  font-weight: 500; letter-spacing: .8px;
+}
+.back-btn:hover { opacity: .7; }
+.header-symbol {
+  width: 43px; height: 43px; display: block;
+  object-fit: contain; margin-left: auto;
+}
+body.on-home .site-header { border-bottom: none; }
+body.on-home .header-symbol { visibility: hidden; }
+
+/* ARROWS */
+
+.text-arrow {
+  display: inline-block; font-family: Arial, sans-serif;
+  font-size: 19px; font-weight: 700; line-height: 1;
+}
+.forward-arrow { transform: rotate(180deg); }
+
+/* SCREEN LAYOUT */
+
+#app {
+  flex: 1; min-height: 0; width: 100%;
+  padding: 20px 24px; display: flex;
+  align-items: center; justify-content: center;
+}
+.screen {
+  display: none; width: 100%; max-width: 740px;
+  margin: auto; text-align: center;
+}
+.screen.active {
+  display: block; animation: screenEnter .35s ease both;
+}
+
+/* TYPOGRAPHY */
+
+h1, h2 {
+  font-family: var(--heading); font-weight: 400;
+  line-height: 1.08; letter-spacing: .6px;
+}
+h1 { font-size: clamp(44px, 6vw, 68px); margin: 8px 0; }
+h2 { font-size: clamp(39px, 5.2vw, 60px); margin: 8px 0; }
+
+.eyebrow {
+  font-family: var(--subheading); font-size: 12px;
+  font-weight: 400; letter-spacing: 2px; margin-bottom: 13px;
+}
+.subtitle {
+  font-family: var(--subheading); font-size: 15px;
+  font-weight: 400; letter-spacing: 1px; margin-top: 13px;
+}
+.body-copy {
+  color: var(--white); font-family: var(--body);
+  font-size: 15px; line-height: 1.65;
+  max-width: 510px; margin: 18px auto;
+}
+.intro { margin: 36px auto 30px; }
+.supporting-text {
+  color: var(--muted); font-family: var(--body);
+  font-size: 14px; line-height: 1.5; margin: 21px auto 0;
+}
+.panel-label {
+  font-family: var(--subheading); font-size: 11px;
+  font-weight: 500; letter-spacing: 1.4px; color: var(--muted);
+}
+.small-rule {
+  width: 110px; height: 1px; background: var(--yellow);
+  opacity: .5; margin: 23px auto;
+}
+
+/* HOMEPAGE */
+
+.home-symbol {
+  width: 100px; height: 100px; display: flex;
+  align-items: center; justify-content: center;
+  margin: -15px auto 43px;
+}
+.home-symbol img { width: 100%; height: 100%; object-fit: contain; }
+.home-note { margin-top: 34px; }
+
+/* BUTTONS */
+
+.primary-btn, .secondary-btn {
+  display: inline-flex; align-items: center;
+  justify-content: center; gap: 10px; min-height: 46px;
+  padding: 12px 20px; font-family: var(--subheading);
+  font-size: 14px; font-weight: 600; line-height: 1.2;
+  letter-spacing: .5px; border: 1px solid var(--yellow);
+  border-radius: 0;
+  transition: background .2s ease, color .2s ease;
+}
+.primary-btn { background: var(--yellow); color: var(--gray); }
+.primary-btn:hover { background: var(--gray); color: var(--yellow); }
+.secondary-btn { background: var(--gray); color: var(--yellow); }
+.secondary-btn:hover { background: var(--yellow); color: var(--gray); }
+.ready-copy { margin-top: 28px; margin-bottom: 30px; }
+
+/* CHANGING ADVICE */
+
+.advice-box {
+  width: 100%; max-width: 580px; padding: 17px 23px 0;
+  margin: 23px auto 0; border: 1px solid var(--line);
+  text-align: left;
+}
+.advice-header {
+  display: flex; justify-content: space-between;
+  align-items: center; gap: 12px;
+  font-family: var(--subheading); font-size: 10px;
+  font-weight: 500; letter-spacing: 1px; color: var(--muted);
+}
+.changing-indicator {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 10px;
+}
+.indicator-dot {
+  flex-shrink: 0; width: 7px; height: 7px;
+  border-radius: 50%; background: var(--yellow);
+  animation: blink 1.4s infinite;
+}
+.dynamic-message {
+  display: flex; align-items: center; min-height: 54px;
+  margin: 14px 0; font-family: var(--subheading);
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 400; line-height: 1.45; color: var(--yellow);
+}
+.centered-message { justify-content: center; text-align: center; }
+.advice-progress {
+  width: 100%; height: 3px; overflow: hidden;
+  background: rgba(252,237,86,.17);
+}
+.advice-progress-fill {
+  width: 0; height: 100%; background: var(--yellow);
+}
+.advice-progress-fill.running {
+  animation: adviceFill 3.5s linear forwards;
+}
+
+/* CARD SELECTION */
+
+.card-options {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px; max-width: 580px; margin: 20px auto 0;
+}
+.card-option {
+  position: relative; display: flex; flex-direction: column;
+  align-items: flex-start; min-height: 155px;
+  padding: 16px 20px; background: var(--gray);
+  color: var(--yellow); border: 1px solid var(--yellow);
+  text-align: left;
+  transition: background .2s ease, color .2s ease;
+}
+.card-option:hover, .card-option:focus-visible {
+  background: var(--yellow); color: var(--gray);
+}
+.option-category {
+  font-family: var(--subheading); font-size: 10px;
+  font-weight: 500; letter-spacing: 1.5px;
+}
+.option-number {
+  font-family: var(--heading); font-size: 53px;
+  line-height: 1; margin: 7px 0;
+}
+.option-title {
+  font-family: var(--subheading); font-size: 12px;
+  font-weight: 600; letter-spacing: .4px;
+  margin-top: auto; padding-right: 28px;
+}
+.option-arrow { position: absolute; right: 18px; bottom: 17px; }
+.selection-note { margin-top: 28px; }
+
+/* CHALLENGE PANELS */
+
+.interaction-panel {
+  max-width: 620px; margin: 24px auto 0;
+  padding: 22px 25px; border: 1px solid var(--line);
+  text-align: left;
+}
+.interaction-panel > .panel-label {
+  display: block; text-align: center;
+}
+.interaction-panel .dynamic-message {
+  min-height: 56px; margin: 15px auto;
+}
+.choice-prompt {
+  color: var(--white); text-align: center;
+  font-size: 14px; margin: 23px auto 16px;
+}
+.choice-buttons {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 15px;
+}
+.choice-btn {
+  min-height: 82px; padding: 14px; display: flex;
+  align-items: center; justify-content: center;
+  flex-direction: column; gap: 9px;
+  font-family: var(--subheading); font-size: 13px;
+  font-weight: 600; letter-spacing: .5px;
+  border: 1px solid var(--yellow); border-radius: 0;
+  transition: background .2s ease, color .2s ease;
+}
+.choice-btn small {
+  font-family: var(--body); font-size: 11px;
+  font-weight: 400; letter-spacing: .3px;
+}
+.yellow-choice { background: var(--yellow); color: var(--gray); }
+.yellow-choice:hover, .yellow-choice:focus-visible {
+  background: var(--gray); color: var(--yellow);
+}
+.gray-choice { background: var(--gray); color: var(--yellow); }
+.gray-choice:hover, .gray-choice:focus-visible,
+.gray-choice.selected {
+  background: var(--yellow); color: var(--gray);
+}
+.choice-btn.selected {
+  outline: 2px solid var(--white); outline-offset: 3px;
+}
+
+/* CARD 03 */
+
+.second-thoughts {
+  margin-top: 22px; padding-top: 20px;
+  border-top: 1px solid var(--line); text-align: center;
+}
+.second-thoughts p {
+  color: var(--white); font-family: var(--body);
+  font-size: 15px; line-height: 1.5;
+}
+.decision-actions {
+  display: flex; align-items: center; justify-content: center;
+  gap: 12px; flex-wrap: wrap; margin-top: 20px;
+}
+
+/* REACTION / ASSESSMENT */
+
+.reaction-box {
+  max-width: 530px; margin: 27px auto 28px;
+  padding: 22px; border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.reaction-box .panel-label { color: var(--yellow); }
+.reaction-box p:last-child {
+  color: var(--white); font-family: var(--body);
+  font-size: 15px; line-height: 1.65; margin-top: 15px;
+}
+
+/* IMPATIENCE TRANSITION */
+
+.next-cards {
+  display: flex; gap: 15px; max-width: 520px;
+  margin: 25px auto 0;
+}
+.next-card {
+  flex: 1; display: flex; align-items: center;
+  gap: 13px; padding: 16px; border: 1px solid var(--line);
+  text-align: left;
+}
+.next-card > span { font-family: var(--heading); font-size: 36px; }
+.next-card small {
+  font-family: var(--subheading); font-size: 11px;
+  font-weight: 500; letter-spacing: .4px;
+}
+
+/* FOOTER */
+
+.site-footer {
+  width: 100%; min-height: 57px; flex-shrink: 0;
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 15px; padding: 0 6%;
+  border-top: 1px solid var(--line); color: var(--muted);
+  font-family: var(--subheading); font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* ANIMATIONS */
+
+@keyframes screenEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes messageChange {
+  from { opacity: .15; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.message-change { animation: messageChange .3s ease; }
+@keyframes adviceFill {
+  from { width: 0; }
+  to { width: 100%; }
+}
+@keyframes blink { 50% { opacity: .25; } }
+
+/* RESPONSIVE — SHORT SCREENS */
+
+@media (max-height: 760px) {
+  #app { padding: 12px 22px; }
+  h1 { font-size: clamp(42px,5vw,60px); }
+  h2 { font-size: clamp(36px,4.5vw,52px); }
+  .home-symbol {
+    width: 85px; height: 85px; margin: -8px auto 28px;
+  }
+  .intro { margin: 22px auto; }
+  .home-note { margin-top: 24px; }
+  .body-copy { margin-top: 11px; margin-bottom: 11px; }
+  .card-option { min-height: 130px; }
+  .option-number { font-size: 45px; }
+  .interaction-panel {
+    margin-top: 15px; padding: 16px 22px;
+  }
+  .interaction-panel .dynamic-message {
+    min-height: 42px; margin: 10px auto;
+  }
+  .supporting-text { margin-top: 14px; }
+  .ready-copy { margin-top: 20px; margin-bottom: 23px; }
+  .reaction-box { margin: 18px auto; padding: 16px; }
+}
+
+/* RESPONSIVE — MOBILE */
+
+@media (max-width: 600px) {
+  .site-header {
+    height: 55px; min-height: 55px; padding: 0 5%;
+  }
+  .header-symbol { width: 35px; height: 35px; }
+  #app { padding: 18px; }
+  h1 { font-size: clamp(39px,10vw,56px); }
+  h2 { font-size: clamp(36px,9vw,50px); }
+  .home-symbol {
+    width: 85px; height: 85px; margin-bottom: 28px;
+  }
+  .advice-box { padding: 15px 16px 0; }
+  .card-options { gap: 10px; }
+  .card-option { min-height: 145px; padding: 14px; }
+  .option-number { font-size: 47px; }
+  .option-title { font-size: 10px; }
+  .interaction-panel { padding: 18px 15px; }
+  .choice-buttons { grid-template-columns: 1fr; gap: 10px; }
+  .choice-btn { min-height: 62px; }
+  .next-cards { flex-direction: column; gap: 10px; }
+  .site-footer {
+    min-height: 51px; padding: 0 5%; font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ==========================================
+   IMPATIENCE — CARDS 04 AND 05
+========================================== */
+
+.imp-screen .imp-card-copy { display: none; }
+
+.imp-screen .imp-challenge-area {
+  max-width: 620px; margin: 24px auto 0;
+  padding: 22px 25px; text-align: center;
+}
+.imp-screen .imp-status {
+  min-height: 30px; margin: 4px auto 24px;
+  color: var(--yellow); font-family: var(--subheading);
+  font-size: clamp(16px,2vw,20px);
+  font-weight: 400; line-height: 1.45; text-align: center;
+}
+
+/* CARD 04 — TIMING BUTTON */
+
+.imp-screen .imp-timing-button {
+  display: block; width: min(100%,300px);
+  min-height: 64px; margin: 0 auto; padding: 12px 20px;
+  background: var(--muted); color: var(--gray);
+  border: 1px solid var(--muted); border-radius: 0;
+  font-family: var(--subheading); font-size: 14px;
+  font-weight: 600; letter-spacing: .5px; cursor: pointer;
+}
+.imp-screen .imp-timing-button.is-yellow {
+  background: var(--yellow); border-color: var(--yellow);
+  color: var(--gray);
+}
+.imp-screen .imp-timing-button:disabled { cursor: default; }
+
+/* CARD 04 — RED ERROR */
+
+.imp-screen .imp-error {
+  display: none; width: fit-content; max-width: 100%;
+  margin: 18px auto 0; padding: 11px 19px;
+  background: #C83F3F; color: #FFFFFF;
+  border: 1px solid #C83F3F; border-radius: 0;
+  font-family: var(--body); font-size: 14px;
+  font-weight: 500; line-height: 1.5; text-align: center;
+}
+.imp-screen .imp-error:not(:empty) { display: block; }
+.imp-screen .imp-error.shake {
+  animation: imp-error-shake 300ms ease-in-out;
+}
+@keyframes imp-error-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-7px); }
+  40%, 80% { transform: translateX(7px); }
+}
+
+/* CARD 05 — LOADING BAR */
+
+.imp-screen .imp-loading-meta {
+  display: flex; justify-content: space-between;
+  align-items: center; margin: 0 0 10px;
+  color: var(--white); font-family: var(--subheading);
+  font-size: 11px; font-weight: 500; letter-spacing: 1px;
+}
+.imp-screen .imp-loading-track {
+  width: 100%; height: 10px; overflow: hidden;
+  background: rgba(252,237,86,.17);
+}
+.imp-screen .imp-loading-fill {
+  width: 0%; height: 100%; background: var(--yellow);
+}
+.imp-screen .imp-loading-comment {
+  min-height: 25px; margin: 20px auto 0; color: var(--white);
+  font-family: var(--body); font-size: 15px;
+  line-height: 1.5; text-align: center;
+}
+
+/* CARD 05 — HOLD TO CONTINUE */
+
+.imp-screen #imp05-continue {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-width: 220px; min-height: 46px;
+  margin: 28px auto 0; border-radius: 0;
+  touch-action: none; user-select: none;
+  -webkit-user-select: none;
+}
+.imp-screen #imp05-continue:disabled {
+  background: var(--muted); border-color: var(--muted);
+  color: var(--gray); cursor: not-allowed;
+}
+.imp-screen #imp05-continue.is-ready {
+  background: var(--yellow); color: var(--gray);
+  border-color: var(--yellow); cursor: pointer;
+}
+.imp-screen #imp05-continue.is-holding {
+  background: var(--gray); color: var(--white);
+}
+.imp-screen .imp-continue-fill {
+  position: absolute; inset: 0 auto 0 0;
+  width: 0%; height: 100%; background: var(--yellow);
+  pointer-events: none; z-index: 0;
+}
+.imp-screen .imp-continue-label {
+  position: relative; z-index: 1; display: inline-flex;
+  align-items: center; justify-content: center;
+  gap: 10px; pointer-events: none;
+}
+.imp-screen #imp05-continue.is-holding .imp-continue-label {
+  color: var(--white); text-shadow: 0 1px 2px var(--gray);
+}
+.imp-screen #imp05-continue.is-ready:not(.is-holding):hover {
+  background: var(--yellow); color: var(--gray);
+}
+
+/* ==========================================
+   OVERWHELM — CARDS 06 AND 07
+========================================== */
+
+.ow-screen .interaction-panel { text-align: center; }
+.ow-panel-heading {
+  display: flex; justify-content: space-between;
+  align-items: center; gap: 12px; color: var(--muted);
+  font-family: var(--subheading); font-size: 11px;
+  font-weight: 500; letter-spacing: 1px;
+}
+.ow-feedback {
+  min-height: 24px; margin: 17px auto 0;
+  color: var(--yellow); font-family: var(--body);
+  font-size: 14px; line-height: 1.5;
+}
+.ow-feedback.is-error {
+  display: table; max-width: 100%; margin: 17px auto 0;
+  padding: 11px 19px; background: #C83F3F;
+  color: #FFFFFF; border: 1px solid #C83F3F;
+  font-family: var(--body); font-size: 14px;
+  line-height: 1.5; text-align: center;
+}
+
+/* CARD 06 — GLOWING GRID */
+
+.ow06-panel { max-width: 660px; }
+.ow-status {
+  min-height: 25px; margin: 18px auto;
+  color: var(--yellow); font-family: var(--subheading);
+  font-size: 16px; line-height: 1.5;
+}
+.ow-button-grid {
+  display: grid; grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: 7px; width: 100%; margin: 14px auto 0;
+}
+.ow-button-grid button {
+  min-width: 0; min-height: 43px; padding: 8px 3px;
+  background: var(--gray); color: var(--white);
+  border: 1px solid rgba(252,237,86,.45); border-radius: 0;
+  font-family: var(--subheading); font-size: 10px;
+  font-weight: 600; letter-spacing: .2px;
+  cursor: pointer;
+  transition: background .12s ease, color .12s ease,
+    opacity .15s ease;
+}
+.ow-button-grid button.is-glowing {
+  background: var(--yellow); border-color: var(--yellow);
+  color: var(--gray);
+  animation: ow-chaotic-glow .28s ease-in-out infinite alternate;
+}
+.ow-button-grid button.is-cleared {
+  background: var(--gray); border-color: var(--muted);
+  color: var(--muted); opacity: .2;
+  cursor: default; animation: none;
+}
+.ow-button-grid button:disabled { cursor: default; }
+.ow-button-grid button:focus-visible {
+  outline: 2px solid var(--white); outline-offset: 1px;
+}
+.ow06-panel #ow06-continue { margin-top: 20px; }
+.ow06-panel #ow06-continue:disabled {
+  background: var(--muted); border-color: var(--muted);
+  color: var(--gray); opacity: .5; cursor: not-allowed;
+}
+@keyframes ow-chaotic-glow {
+  0% {
+    box-shadow: 0 0 2px rgba(252,237,86,.2);
+    filter: brightness(.9);
+  }
+  100% {
+    box-shadow: 0 0 16px rgba(252,237,86,.85);
+    filter: brightness(1.15);
+  }
+}
+
+/* CARD 07 — INSTRUCTIONS */
+
+.ow07-panel { max-width: 620px; }
+.ow07-display {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 185px; margin-top: 18px; padding: 20px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.ow07-instruction {
+  color: var(--yellow); font-family: var(--heading);
+  font-size: clamp(28px,5vw,47px); font-weight: 400;
+  line-height: 1.15; letter-spacing: .5px;
+}
+.ow-instruction-pop { animation: ow-instruction-pop .25s ease; }
+@keyframes ow-instruction-pop {
+  from { opacity: 0; transform: scale(.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+#ow07-answer-area[hidden] { display: none; }
+.ow07-question {
+  margin: 20px auto 12px; color: var(--white);
+  font-family: var(--body); font-size: 15px; line-height: 1.5;
+}
+.ow07-step {
+  margin: 10px auto 17px; color: var(--yellow);
+  font-family: var(--subheading); font-size: 11px;
+  letter-spacing: 1.2px;
+}
+.ow07-answers {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+}
+.ow-shape-btn {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 14px;
+  min-height: 115px; padding: 14px 8px;
+  background: var(--gray); color: var(--yellow);
+  border: 1px solid var(--yellow); border-radius: 0;
+  font-family: var(--subheading); font-size: 12px;
+  font-weight: 600; letter-spacing: .6px; cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+.ow-shape-btn:hover, .ow-shape-btn:focus-visible {
+  background: var(--yellow); color: var(--gray);
+}
+.ow-shape-circle, .ow-shape-square {
+  display: block; width: 37px; height: 37px;
+  background: currentColor;
+}
+.ow-shape-circle { border-radius: 50%; }
+.ow-shape-triangle {
+  display: block; width: 0; height: 0;
+  border-left: 21px solid transparent;
+  border-right: 21px solid transparent;
+  border-bottom: 39px solid currentColor;
+}
+
+/* CARD 07 — DRAG TO SEQUENCE */
+
+#ow-challenge-7 .ow07-display {
+  min-height: 150px; padding: 18px 8px;
+}
+#ow-challenge-7 #ow07-instruction {
+  width: 100%; font-family: var(--subheading);
+  font-size: clamp(16px,2vw,20px); font-weight: 400;
+  letter-spacing: normal; line-height: 1.45;
+  text-align: center; justify-content: center;
+  color: var(--yellow);
+}
+#ow-challenge-7 .ow07-question {
+  margin: 20px auto 10px; color: var(--yellow);
+  font-family: var(--subheading); font-size: 15px;
+  font-weight: 600; letter-spacing: .5px; text-align: center;
+}
+#ow-challenge-7 .ow07-sort-help,
+#ow-challenge-7 .ow07-hint {
+  color: var(--white); font-family: var(--body);
+  font-size: 13px; line-height: 1.5;
+  margin: 9px auto 16px; text-align: center;
+}
+#ow-challenge-7 .ow07-hint {
+  color: var(--yellow); min-height: 18px; margin-top: 14px;
+}
+#ow-challenge-7 .ow07-bank-title {
+  color: var(--muted); font-family: var(--subheading);
+  font-size: 11px; letter-spacing: 1px;
+  margin: 18px 0 10px; text-align: center;
+}
+#ow-challenge-7 .ow07-slots {
+  display: grid; grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 7px;
+}
+#ow-challenge-7 .ow07-slot,
+#ow-challenge-7 .ow07-tile {
+  min-width: 0; background: var(--gray); color: var(--yellow);
+  border: 1px solid var(--yellow); border-radius: 0;
+  font-family: var(--subheading); font-size: 11px;
+  line-height: 1.3; padding: 10px 6px;
+  cursor: grab; touch-action: manipulation; text-align: center;
+}
+#ow-challenge-7 .ow07-slot {
+  min-height: 88px; display: flex; flex-direction: column;
+  justify-content: center; align-items: center; gap: 7px;
+  border-style: dashed;
+}
+#ow-challenge-7 .ow07-slot-number {
+  font-family: var(--body); font-size: 10px; opacity: .7;
+}
+#ow-challenge-7 .ow07-bank {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+}
+#ow-challenge-7 .ow07-tile { min-height: 48px; }
+#ow-challenge-7 .ow07-tile:hover,
+#ow-challenge-7 .ow07-tile.is-selected,
+#ow-challenge-7 .ow07-slot:hover {
+  background: var(--yellow); color: var(--gray);
+}
+#ow-challenge-7 #ow07-check { margin: 20px auto 0; }
+#ow-challenge-7 #ow07-check:disabled {
+  opacity: .4; cursor: not-allowed;
+}
+#ow-challenge-7 .ow-feedback.is-error {
+  background: #E65A55; color: #FFFFFF;
+  font-family: var(--body); font-size: 14px;
+  font-weight: 500; line-height: 1.5;
+  text-align: center; padding: 12px 16px; margin-top: 18px;
+}
+
+/* CARD 07 — SUCCESS TICK */
+
+#ow-challenge-7 .ow07-success {
+  text-align: center; padding: 22px 10px;
+}
+#ow-challenge-7 .ow07-success-check {
+  width: 94px; height: 94px; margin: 0 auto 22px;
+}
+#ow-challenge-7 .ow07-success-check svg {
+  width: 100%; height: 100%; overflow: visible;
+  fill: none; stroke: var(--yellow);
+  stroke-linecap: round; stroke-linejoin: round;
+}
+#ow-challenge-7 .ow07-check-circle {
+  stroke-width: 3; stroke-dasharray: 271;
+  stroke-dashoffset: 271; transform: rotate(-90deg);
+  transform-origin: center;
+}
+#ow-challenge-7 .ow07-check-path {
+  stroke-width: 5; stroke-dasharray: 80;
+  stroke-dashoffset: 80;
+}
+#ow-challenge-7
+.ow07-success.is-visible
+.ow07-check-circle {
+  animation: ow07DrawCircle .65s ease forwards;
+}
+#ow-challenge-7
+.ow07-success.is-visible
+.ow07-check-path {
+  animation: ow07DrawTick .4s ease .5s forwards;
+}
+#ow-challenge-7 .ow07-success h3 {
+  color: var(--yellow); font-family: var(--heading);
+  font-size: clamp(28px,4vw,40px);
+  font-weight: 400; letter-spacing: .5px;
+  margin-bottom: 13px;
+}
+#ow-challenge-7 .ow07-success p {
+  color: var(--white); font-family: var(--body);
+  font-size: 15px; line-height: 1.6; margin-bottom: 24px;
+}
+#ow-challenge-7 #ow07-continue { margin: 0 auto; }
+#ow-challenge-7 #ow07-continue:disabled {
+  opacity: .4; cursor: not-allowed;
+}
+@keyframes ow07DrawCircle {
+  from { stroke-dashoffset: 271; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ow07DrawTick {
+  from { stroke-dashoffset: 80; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (max-width: 600px) {
+  #ow-challenge-7 .ow07-slots { gap: 4px; }
+  #ow-challenge-7 .ow07-slot {
+    min-height: 79px; padding: 6px 2px; font-size: 9px;
+  }
+  #ow-challenge-7 .ow07-tile { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ow-challenge-7 .ow07-check-circle,
+  #ow-challenge-7 .ow07-check-path {
+    animation: none !important; stroke-dashoffset: 0;
+  }
+}
+
+/* ADDITIONAL RESPONSIVE STYLES */
+
+@media (max-width: 600px) {
+  .ow-button-grid {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 5px;
+  }
+  .ow-button-grid button {
+    min-height: 39px; padding: 6px 2px; font-size: 9px;
+  }
+  .ow07-display { min-height: 150px; padding: 15px 7px; }
+  .ow07-answers { gap: 7px; }
+  .ow-shape-btn { min-height: 100px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ow-button-grid button.is-glowing,
+  .ow-instruction-pop { animation: none; }
+}
+@media (max-height: 760px) {
+  .imp-screen .imp-challenge-area {
+    margin-top: 15px; padding: 16px 22px;
+  }
+  .imp-screen .imp-status { margin-bottom: 18px; }
+}
+@media (max-width: 600px) {
+  .imp-screen .imp-challenge-area { padding: 18px 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .imp-screen .imp-error.shake { animation: none; }
+}
+
+/* ==========================================
+   PRESSURE — CARDS 08 AND 09
+   REVISED INTERACTIONS AND DESIGN
+========================================== */
+
+/* SHARED PRESSURE PANELS */
+
+.pr-screen .pr-panel { text-align: center; }
+
+.pr-screen .pr-two-options {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.pr-screen .pr-option {
+  min-height: 78px;
+  border: 1px solid var(--yellow);
+  border-radius: 0;
+  background: var(--gray);
+  color: var(--yellow);
+  font-family: var(--subheading);
+  font-weight: 600;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition:
+    background .15s ease,
+    color .15s ease,
+    transform .15s ease;
+}
+
+.pr-screen .pr-option:hover,
+.pr-screen .pr-option:focus-visible {
+  background: var(--yellow);
+  color: var(--gray);
+  transform: translateY(-2px);
+}
+
+.pr-screen .pr-small-note {
+  font-family: var(--body);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 15px auto;
+}
+
+.pr-screen .pr-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--subheading);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+/* PRESSURE COUNTDOWN */
+
+.pr-screen .pr-progress-track {
+  width: 100%;
+  height: 3px;
+  margin-top: 11px;
+  background: rgba(252,237,86,.16);
+  overflow: hidden;
+}
+
+.pr-screen .pr-progress-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--yellow);
+}
+
+/* YELLOW PRESSURE COMMENTARY */
+
+.pr-screen .pr-headline {
+  color: var(--yellow);
+  font-family: var(--subheading);
+font-size: clamp(14px, 2vw, 18px);
+  font-weight: 400;
+  line-height: 1.45;
+  margin: 19px auto 11px;
+  min-height: 29px;
+  text-transform: none;
+}
+
+/* CARD 08 — NINE MOVING CHOICES */
+
+.pr-screen .pr08-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 10px;
+  margin: 18px auto;
+}
+
+.pr-screen .pr08-tile {
+  min-height: 66px;
+  padding: 8px 4px;
+  border: 1px solid var(--yellow);
+  border-radius: 0;
+  background: var(--gray);
+  color: var(--yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--subheading);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .4px;
+  text-align: center;
+  text-transform: none;
+  cursor: pointer;
+  transition:
+    background .12s ease,
+    color .12s ease;
+}
+
+.pr-screen .pr08-tile:hover,
+.pr-screen .pr08-tile:focus-visible,
+.pr-screen .pr08-tile.is-correct {
+  background: var(--yellow);
+  color: var(--gray);
+}
+
+.pr-screen .pr08-tile.is-wrong {
+  background: #C94A45;
+  color: #FFFFFF;
+  border-color: #C94A45;
+  animation: prWrongShake .3s ease;
+}
+
+/* RED FEEDBACK — WHITE, SENTENCE CASE */
+
+.pr-screen .pr-feedback {
+  min-height: 20px;
+  margin: 12px auto 0;
+  text-align: center;
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.pr-screen .pr-feedback.is-error {
+  background: #C94A45;
+  color: #FFFFFF;
+  padding: 11px 14px;
+  animation: prErrorAppear .25s ease;
+}
+
+.pr-screen .pr-feedback.is-good {
+  color: var(--yellow);
+}
+
+/* CARD 09 — PUSH-BACK TRACK */
+
+.pr-screen .pr09-track {
+  width: 100%;
+  height: 88px;
+  border: 1px solid var(--yellow);
+  border-radius: 0;
+  margin: 25px auto 12px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    to right,
+    rgba(252,237,86,.1) 0%,
+    transparent 50%,
+    rgba(252,237,86,.1) 100%
+  );
+}
+
+.pr-screen .pr09-left,
+.pr-screen .pr09-right {
+  position: absolute;
+  top: 10px;
+  color: var(--muted);
+  font-family: var(--subheading);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.pr-screen .pr09-left { left: 12px; }
+.pr-screen .pr09-right { right: 12px; }
+
+.pr-screen .pr09-center {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--line);
+}
+
+.pr-screen .pr09-puck {
+  position: absolute;
+  top: 25px;
+  left: 50%;
+
+  width: 38px;
+  height: 38px;
+
+  transform: translateX(-50%);
+  background: var(--yellow);
+
+  clip-path: polygon(
+    50% 0,
+    100% 50%,
+    50% 100%,
+    0 50%
+  );
+
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+
+  transition: left 0.035s linear;
+}
+
+.pr-screen .pr09-puck.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+/* PUSH BACK TURNS INTO CONTINUE */
+
+.pr-screen .pr09-push {
+  min-width: 190px;
+  min-height: 46px;
+  margin: 12px auto 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pr-screen .pr09-push:disabled {
+  background: var(--muted);
+  border-color: var(--muted);
+  color: var(--gray);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pr-screen .pr09-push:not(:disabled) {
+  background: var(--yellow);
+  color: var(--gray);
+}
+
+.pr-screen .pr09-push #pr09-arrow {
+  font-size: 20px;
+}
+
+/* PRESSURE ASSESSMENT */
+
+#pr-reaction .reaction-box .panel-label {
+  color: var(--yellow);
+}
+
+#pr-reaction .reaction-box p:last-child {
+  color: var(--white);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* PRESSURE ANIMATIONS */
+
+@keyframes prWrongShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-2px); }
+}
+
+@keyframes prErrorAppear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* PRESSURE MOBILE */
+
+@media (max-width: 600px) {
+  .pr-screen .pr-two-options { gap: 10px; }
+  .pr-screen .pr-option {
+    min-height: 66px;
+    font-size: 16px;
+  }
+  .pr-screen .pr08-grid { gap: 7px; }
+  .pr-screen .pr08-tile {
+    min-height: 62px;
+    padding: 6px 3px;
+    font-size: 10px;
+  }
+  .pr-screen .pr09-track { height: 85px; }
+}
+
+/* PRESSURE REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-screen .pr08-tile.is-wrong,
+  .pr-screen .pr-feedback.is-error {
+    animation: none;
+  }
+  .pr-screen .pr08-tile,
+  .pr-screen .pr-option,
+  .pr-screen .pr09-puck {
+    transition: none;
+  }
+}
+
+
+
+/* ==========================================
+   CHECKING IN — CARD 10
+========================================== */
+
+.check-screen {
+  text-align: center;
+  position: relative;
+}
+
+/* MAIN PANEL */
+
+.check-panel {
+  width: 100%;
+  max-width: 560px;
+
+  margin: 26px auto 18px;
+  padding: 25px 30px 24px;
+
+  background: var(--gray);
+  border: 1px solid var(--yellow);
+
+  box-sizing: border-box;
+}
+
+.check-panel .panel-label {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* ==========================================
+   EMOJI AND MOOD LABEL
+========================================== */
+
+.check-mood-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 118px;
+  margin-bottom: 20px;
+}
+
+
+.check-emoji {
+  display: block;
+
+  width: 65px;
+  height: 65px;
+
+  object-fit: contain;
+
+  margin-bottom: 10px;
+
+  transition: transform 0.18s ease;
+}
+
+
+.check-mood-name {
+  font-family: var(--subheading);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+
+  color: var(--yellow);
+  text-transform: uppercase;
+
+  margin: 0;
+}
+
+/* ==========================================
+   FIVE-STEP SLIDER
+========================================== */
+
+.check-slider-wrap {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.check-slider {
+  display: block;
+
+  width: 100%;
+  height: 8px;
+
+  margin: 12px 0 17px;
+  padding: 0;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  border: none;
+  border-radius: 0;
+  outline: none;
+
+  background: linear-gradient(
+    to right,
+    var(--yellow) 50%,
+    #72736d 50%
+  );
+
+  cursor: pointer;
+}
+
+/* SLIDER THUMB — CHROME / SAFARI */
+
+.check-slider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 22px;
+  height: 22px;
+
+  background: var(--yellow);
+
+  border: 3px solid var(--gray);
+  outline: 2px solid var(--yellow);
+  border-radius: 50%;
+
+  cursor: grab;
+}
+
+.check-slider:active::-webkit-slider-thumb {
+  cursor: grabbing;
+}
+
+/* SLIDER THUMB — FIREFOX */
+
+.check-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+
+  background: var(--yellow);
+
+  border: 3px solid var(--gray);
+  outline: 2px solid var(--yellow);
+  border-radius: 50%;
+
+  cursor: grab;
+}
+
+.check-slider:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 8px;
+}
+
+.check-slider:disabled {
+  cursor: default;
+  opacity: 0.8;
+}
+
+/* NUMBERS 1–5 */
+
+.check-numbers {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: 7px;
+
+  font-family: var(--body);
+  font-size: 12px;
+  color: var(--yellow);
+}
+
+/* SENTENCE-CASE ENDPOINT LABELS */
+
+.check-scale-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: 13px;
+
+  font-family: var(--body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+
+  color: var(--muted);
+  text-transform: none;
+}
+
+/* ==========================================
+   WHITE SARCASTIC RESPONSE
+========================================== */
+
+.check-response-box {
+  width: 100%;
+  max-width: 560px;
+  min-height: 45px;
+
+  margin: 0 auto 20px;
+  padding: 8px 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+
+  box-sizing: border-box;
+}
+
+.check-response-box p {
+  margin: 0;
+
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  color: #FFFFFF;
+  text-align: center;
+}
+
+/* ==========================================
+   CONFIRM / CONTINUE
+========================================== */
+
+.check-screen #check-confirm,
+.check-screen #check-continue {
+  margin-top: 5px;
+}
+
+.check-screen #check-confirm[hidden],
+.check-screen #check-continue[hidden] {
+  display: none !important;
+}
+
+/* ==========================================
+   FLOATING EMOJI REACTIONS
+========================================== */
+
+
+
+.check-emoji-rain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+
+
+
+.check-floating-emoji {
+  position: absolute;
+
+  bottom: -70px;
+
+  width: var(--emoji-size, 34px);
+  height: var(--emoji-size, 34px);
+
+  object-fit: contain;
+  display: block;
+
+  translate: -50% 0;
+  opacity: 0;
+
+  user-select: none;
+  pointer-events: none;
+
+  will-change: transform, opacity;
+
+  animation: checkEmojiFloat
+    var(--float-duration, 2.8s)
+    ease-out
+    var(--float-delay, 0s)
+    forwards;
+}
+
+
+
+@keyframes checkEmojiFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.85);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 0.95;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-110vh) scale(1);
+  }
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+  .check-panel {
+    padding: 22px 18px;
+    margin-top: 20px;
+  }
+
+  .check-emoji {
+  width: 55px;
+  height: 55px;
+}
+
+  .check-mood-name {
+    font-size: 14px;
+  }
+
+  .check-scale-labels {
+    font-size: 10px;
+  }
+
+  .check-response-box {
+    padding: 8px 0;
+  }
+
+  .check-response-box p {
+    font-size: 14px;
+  }
+
+  .check-floating-emoji {
+    font-size: var(--emoji-size, 28px);
+  }
+
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .check-floating-emoji {
+    animation: none;
+    display: none;
+  }
+
+  .check-emoji {
+    transition: none;
+  }
+
+}
+
+/* CHECKING IN — SMOOTH CONTINUE APPEARANCE */
+
+@keyframes checkContinueAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.check-screen #check-continue.is-visible {
+  animation: checkContinueAppear 0.6s ease-out both;
+}
+
+
+/* ==========================================
+   YOU HAVE NO CHOICE
+   FINAL ENDING — SHARED STYLES
+========================================== */
+
+.end-screen {
+  text-align: center;
+}
+
+.end-screen [hidden] {
+  display: none !important;
+}
+
+.end-screen .body-copy {
+  max-width: 550px;
+}
+
+
+/* ==========================================
+   SHARED PANELS
+========================================== */
+
+.end-panel {
+  width: min(100%, 500px);
+  padding: 24px;
+  margin: 28px auto 23px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.end-panel .panel-label {
+  color: var(--yellow);
+  margin-bottom: 18px;
+}
+
+
+/* ==========================================
+   ANALYSIS LOADING BAR
+========================================== */
+
+.end-progress-message {
+  color: var(--white);
+  font-size: 15px;
+  min-height: 24px;
+  margin: 0 0 20px;
+}
+
+.end-progress-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(252, 237, 86, 0.18);
+  overflow: hidden;
+}
+
+.end-progress-fill {
+  width: 0;
+  height: 100%;
+  background: var(--yellow);
+  transition: width 0.09s linear;
+}
+
+.end-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  color: var(--yellow);
+  font-family: var(--subheading);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.end-reveal-button {
+  margin: 14px auto;
+}
+
+
+/* ==========================================
+   REVEAL ANIMATION
+========================================== */
+
+.end-pop {
+  animation: endPop 0.45s ease both;
+}
+
+@keyframes endPop {
+
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+}
+
+
+/* ==========================================
+   CLASSIFICATION REVEAL
+========================================== */
+
+.end-reveal-result {
+  margin-top: 26px;
+}
+
+.end-kicker {
+  color: var(--yellow);
+  font-family: var(--subheading);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.end-classification {
+  font-family: var(--heading);
+  font-size: clamp(64px, 12vw, 116px);
+  font-weight: 400;
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+  margin: 12px auto 18px;
+}
+
+#end-card-number {
+  margin: 5px 0;
+}
+
+.end-reveal-result .small-rule {
+  margin: 23px auto;
+}
+
+
+/* ==========================================
+   FINAL INTERACTIONS
+========================================== */
+
+.end-interaction {
+  max-width: 540px;
+}
+
+.end-panel-copy {
+  color: var(--yellow);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+
+
+/* ==========================================
+   COMPLIANT — CHECKBOXES
+========================================== */
+
+.end-check-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--white);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.45;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  cursor: pointer;
+}
+
+.end-check-row input {
+  appearance: none;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--yellow);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background: transparent;
+}
+
+.end-check-row input:checked {
+  background: var(--yellow);
+}
+
+.end-check-row input:checked::after {
+  content: "✓";
+  color: var(--gray);
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.end-check-row input:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+
+
+/* ==========================================
+   DEFIANT — AGREE / DISAGREE
+========================================== */
+
+.end-statement {
+  color: var(--white);
+  font-family: var(--body);
+  font-size: 20px;
+  line-height: 1.45;
+  text-align: center;
+  margin: 18px auto 24px;
+}
+
+.end-answer-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.end-answer-btn {
+  padding: 14px;
+  background: var(--gray);
+  color: var(--yellow);
+  border: 1px solid var(--yellow);
+  font-family: var(--heading);
+  font-size: 23px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.end-answer-btn:hover,
+.end-answer-btn.selected {
+  background: var(--yellow);
+  color: var(--gray);
+}
+
+.end-answer-btn:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+
+
+/* ==========================================
+   INTERACTION FEEDBACK
+========================================== */
+
+.end-feedback {
+  color: var(--yellow);
+  font-family: var(--body);
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 18px;
+  min-height: 22px;
+}
+
+.end-screen .primary-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+
+/* ==========================================
+   OBEDIENCE REPORT — CONTAINER
+========================================== */
+
+.end-report {
+  width: min(100%, 650px);
+  border: 1px solid var(--yellow);
+  margin: 24px auto;
+  padding: 26px;
+  text-align: left;
+}
+
+.end-report-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--yellow);
+  font-family: var(--subheading);
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 26px;
+}
+
+.end-report-scores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.end-report-label {
+  color: var(--yellow);
+  font-family: var(--subheading);
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.end-score {
+  color: var(--yellow);
+  font-family: var(--heading);
+  font-size: clamp(46px, 7vw, 70px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.end-report-class {
+  color: var(--yellow);
+  font-family: var(--heading);
+  font-size: clamp(29px, 5vw, 45px);
+  font-weight: 400;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   OBEDIENCE REPORT — DETAILS
+========================================== */
+
+.end-report-rule {
+  height: 1px;
+  background: var(--line);
+  margin: 20px 0;
+}
+
+.end-report-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  padding: 11px 0;
+}
+
+.end-report-row span:first-child {
+  color: var(--yellow);
+  font-family: var(--subheading);
+  font-size: 11px;
+  letter-spacing: 0.7px;
+}
+
+.end-report-row span:last-child {
+  color: var(--white);
+  font-family: var(--body);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.end-report-text {
+  color: var(--white);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+
+/* ==========================================
+   END OF GAME — CHECKMARK
+========================================== */
+
+.end-complete-mark {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 28px;
+}
+
+.end-complete-mark svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.end-complete-mark circle {
+  stroke-dasharray: 277;
+  stroke-dashoffset: 277;
+}
+
+.end-complete-mark path {
+  stroke-dasharray: 70;
+  stroke-dashoffset: 70;
+}
+
+.end-finish-animate circle {
+  animation: endCircle 0.7s ease forwards;
+}
+
+.end-finish-animate path {
+  animation: endCheck 0.45s ease 0.55s forwards;
+}
+
+
+.end-finish-animate {
+  animation: endPulse 0.85s ease-out 1s both;
+}
+
+
+@keyframes endCircle {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes endCheck {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+
+@keyframes endPulse {
+
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.25);
+  }
+
+}
+
+
+
+
+/* ==========================================
+   END OF GAME — COPY
+========================================== */
+
+.end-closing-line {
+  color: var(--yellow);
+  font-family: var(--body);
+  font-size: 18px;
+  margin-top: 15px;
+}
+
+#game-complete .supporting-text {
+  margin: 24px auto;
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+  .end-panel,
+  .end-report {
+    padding: 18px;
+  }
+
+  .end-report-header {
+    flex-direction: column;
+  }
+
+  .end-report-row span:last-child {
+    max-width: 62%;
+  }
+
+  .end-classification {
+    font-size: clamp(54px, 13vw, 83px);
+  }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .end-pop,
+  .end-finish-animate,
+  .end-finish-animate circle,
+  .end-finish-animate path {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+
+}
+
+
+/* ==========================================
+   FINAL EVALUATION — REFINEMENTS
+========================================== */
+
+/* Hide the original intro after reveal */
+
+#end-evaluation-intro[hidden] {
+  display: none !important;
+}
+
+
+/* ==========================================
+   CLASSIFICATION — NORMAL HEADING SIZE
+========================================== */
+
+#end-classification {
+  font-family: var(--heading);
+  font-size: clamp(39px, 5.2vw, 60px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.6px;
+  margin: 8px auto 16px;
+  overflow-wrap: normal;
+}
+
+
+/* ==========================================
+   DEFIANT — QUESTION COUNTER
+========================================== */
+
+.end-question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.end-question-header .panel-label {
+  margin-bottom: 0;
+}
+
+#end-question-counter {
+  color: var(--muted);
+  font-family: var(--subheading);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+
+/* ==========================================
+   DEFIANT — QUESTION TEXT
+========================================== */
+
+
+
+#end-statement {
+  font-family: var(--body);
+  color: var(--yellow);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: center;
+  min-height: 65px;
+  margin: 45px auto 30px;
+}
+
+/* ==========================================
+   DEFIANT — AGREE / DISAGREE BUTTONS
+========================================== */
+
+#ending-defiant .end-answer-btn {
+  background: var(--gray);
+  color: var(--yellow);
+  border: 1px solid var(--yellow);
+
+  font-family: var(--subheading);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+
+  min-height: 55px;
+  padding: 13px 18px;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Unselected buttons remain gray */
+
+#ending-defiant .end-answer-btn:hover {
+  background: var(--gray);
+  color: var(--yellow);
+}
+
+/* Only the selected button becomes yellow */
+
+#ending-defiant .end-answer-btn.selected,
+#ending-defiant .end-answer-btn.selected:hover {
+  background: var(--yellow);
+  color: var(--gray);
+}
+
+
+/* ==========================================
+   DEFIANT — FEEDBACK TEXT
+========================================== */
+
+
+#end-defiant-feedback {
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--white);
+  min-height: 42px;
+  margin-top: 20px;
+}
+
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+  #end-classification {
+    font-size: clamp(36px, 9vw, 50px);
+  }
+
+  #end-statement {
+    font-size: 28spx;
+    min-height: 75px;
+  }
+
+  #ending-defiant .end-answer-btn {
+    font-size: 13px;
+    padding: 12px 10px;
+  }
+
+}
+
+
+/* ==========================================
+   SCORE ANALYSIS — REFINEMENTS
+========================================== */
+
+/* Smaller obedience score */
+
+#end-report-score {
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+/* Smaller classification */
+
+#end-report-class {
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+/* Custom mood image + text */
+
+.end-report-mood-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.end-report-mood-image {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.end-report-mood-image[hidden] {
+  display: none !important;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+  #end-report-score {
+    font-size: 34px;
+  }
+
+  #end-report-class {
+    font-size: 26px;
+  }
+
+}
+
+
+/* ==========================================
+   SCORE ANALYSIS — FINAL VISUAL ADJUSTMENTS
+========================================== */
+
+/* Reduce gap below main heading */
+
+#obedience-report > h2 {
+  margin-bottom: 12px;
+}
+
+#obedience-report > .body-copy {
+  margin-top: 0;
+}
+
+
+/* FINAL ASSESSMENT label in white */
+
+#obedience-report .end-report-header span:first-child {
+  color: var(--white);
+}
+
+
+/* Score and classification — matching sizes */
+
+#end-report-score,
+#end-report-class {
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 400;
+}
+
+
+/* Slightly more letter spacing for classification */
+
+#end-report-class {
+  letter-spacing: 0.8px;
+}
+
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+
+  #end-report-score,
+  #end-report-class {
+    font-size: 34px;
+  }
+
+}
+
+
+/* ==========================================
+   OVERWHELM CARD 07 — CORRECT BOXES
+========================================== */
+
+
+/* Correctly placed instructions */
+
+.ow07-slot.is-correct {
+  position: relative;
+
+  border: 2px solid #FCED56 !important;
+  border-style: solid !important;
+
+  box-shadow: 0 0 0 1px rgba(252, 237, 86, 0.12);
+
+  padding-right: 28px;
+  cursor: default;
+}
+
+/* Small yellow tick */
+
+.ow07-slot.is-correct::after {
+  content: "✓";
+  position: absolute;
+  top: 8px;
+  right: 10px;
+
+  color: #FCED56;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* Correct-count feedback */
+
+#ow07-feedback {
+  color: #FCED56 !important;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  text-align: center;
+  margin-top: 18px;
+  margin-bottom: 0;
+
+  padding: 0;
+}
+
+#ow07-hint {
+  color: #FFFFFF !important;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  text-align: center;
+
+  margin-top: 2px!important;
+  margin-bottom: 0;
+
+  padding: 0;
+}
+
+
+/* ==========================================
+   PRESSURE — PRE-GAME INSTRUCTIONS
+========================================== */
+
+/* Instruction paragraph */
+
+#pr-challenge-8 .pr-instruction,
+#pr-challenge-9 .pr-instruction {
+  max-width: 560px;
+
+  margin: 28px auto 30px;
+  padding: 0 12px;
+
+  color: var(--white);
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.7;
+
+  text-align: center;
+}
+
+/* Only INSTRUCTION: appears yellow */
+
+#pr-challenge-8 .pr-instruction-label,
+#pr-challenge-9 .pr-instruction-label {
+  display: inline;
+
+  color: var(--yellow);
+  font-family: var(--body);
+  font-size: inherit;
+  font-weight: 600;
+
+  margin: 0;
+}
+
+/* Consistent spacing above selection panel */
+
+#pr08-pick,
+#pr09-pick {
+  margin-top: 0;
+}
+
+/* Adjust spacing for smaller screens */
+
+@media (max-width: 600px) {
+  #pr-challenge-8 .pr-instruction,
+  #pr-challenge-9 .pr-instruction {
+    max-width: 100%;
+    margin: 22px auto 26px;
+    padding: 0 6px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+}
+
+
+/* ==========================================
+   OVERWHELM — PRE-CHALLENGE INSTRUCTIONS
+========================================== */
+
+/* White instruction text, centered */
+
+#ow-challenge-6 .ow-pre-instruction,
+#ow-challenge-7 .ow-pre-instruction {
+  max-width: 560px;
+  margin: 28px auto 30px;
+  padding: 0 12px;
+
+  color: var(--white);
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+  text-align: center;
+}
+
+/* Only the word INSTRUCTION: is yellow */
+
+#ow-challenge-6 .ow-pre-instruction-label,
+#ow-challenge-7 .ow-pre-instruction-label {
+  color: var(--yellow);
+  font-weight: 600;
+}
+
+/* Reduce empty space once gameplay begins */
+
+#ow-challenge-6 #ow06-panel,
+#ow-challenge-7 #ow07-panel {
+  margin-top: 6px;
+}
+
+/* Move the Card 07 sorting content upward */
+
+#ow-challenge-7 #ow07-answer-area .ow07-question {
+  margin-top: 8px;
+}
+
+
+/* ==========================================
+   CARD 07 — COMBINED COMPLETION SCREEN
+========================================== */
+
+/* Success section */
+
+#ow-challenge-7 .ow07-success {
+  padding: 8px 10px 12px;
+}
+
+/* Animated tick */
+
+#ow-challenge-7 .ow07-success-check {
+  width: 76px;
+  height: 76px;
+  margin-bottom: 15px;
+}
+
+/* WELL, LOOK AT THAT. */
+
+#ow-challenge-7 .ow07-success h3 {
+  margin-bottom: 12px;
+}
+
+/* Personalized result */
+
+#ow-challenge-7 .ow07-result-copy {
+  max-width: 510px;
+  margin: 0 auto 14px;
+  color: var(--white);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* Assessment panel */
+
+#ow-challenge-7 .ow07-result-assessment {
+  max-width: 510px;
+  margin: 14px auto 20px;
+  padding: 14px 16px;
+}
+
+/* Assessment heading */
+
+#ow-challenge-7 .ow07-result-assessment .panel-label {
+  color: var(--white);
+  margin: 0;
+  font-size: 11px;
+}
+
+/* Assessment response */
+
+#ow-challenge-7 #ow07-result-assessment {
+  margin: 8px auto 0;
+  color: var(--white);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Mobile spacing */
+
+@media (max-width: 600px) {
+  #ow-challenge-6 .ow-pre-instruction,
+  #ow-challenge-7 .ow-pre-instruction {
+    margin: 22px auto 26px;
+    padding: 0 6px;
+    font-size: 15px;
+  }
+}
+
+
+/* ==========================================
+   OVERWHELM — GAMEPLAY SPACING
+========================================== */
+
+/* Space between the heading and Card 06 game */
+
+#ow-challenge-6 #ow06-panel {
+  margin-top: 28px;
+}
+
+/* Space between the heading and Card 07 game */
+
+#ow-challenge-7 #ow07-panel {
+  margin-top: 28px;
+}
+
+
+/* ==========================================
+   CARD 07 — CLEAN COMPLETION SCREEN
+========================================== */
+
+/* Hide the repeated heading on completion */
+
+#ow-challenge-7.ow07-completed > .eyebrow,
+#ow-challenge-7.ow07-completed > h2 {
+  display: none;
+}
+
+/* Remove the outer game panel border */
+
+#ow-challenge-7.ow07-completed #ow07-panel {
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 620px;
+}
+
+/* Hide the unnecessary game information row */
+
+#ow-challenge-7.ow07-completed .ow-panel-heading {
+  display: none;
+}
+
+/* Center and space the completion content */
+
+#ow-challenge-7.ow07-completed .ow07-success {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  padding: 12px 0;
+  text-align: center;
+}
+
+/* Animated tick */
+
+#ow-challenge-7.ow07-completed .ow07-success-check {
+  margin: 0 auto 22px;
+}
+
+/* WELL, LOOK AT THAT. */
+
+#ow-challenge-7.ow07-completed .ow07-success h3 {
+  margin: 0 auto 18px;
+}
+
+/* Personalized result text */
+
+#ow-challenge-7.ow07-completed .ow07-result-copy {
+  max-width: 510px;
+  margin: 0 auto;
+  color: var(--white);
+  font-size: 15px;
+  line-height: 1.65;
+  text-align: center;
+}
+
+/* Remove the box around OUR ASSESSMENT */
+
+#ow-challenge-7.ow07-completed .ow07-result-assessment {
+  border: none;
+  border-top: none;
+  border-bottom: none;
+  box-shadow: none;
+  background: transparent;
+
+  max-width: 510px;
+  padding: 0;
+  margin: 26px auto 24px;
+}
+
+/* OUR ASSESSMENT in yellow */
+
+#ow-challenge-7.ow07-completed
+.ow07-result-assessment .panel-label {
+  color: var(--yellow);
+  margin: 0 0 12px;
+}
+
+/* Assessment response in white */
+
+#ow-challenge-7.ow07-completed
+#ow07-result-assessment {
+  color: var(--white);
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  text-align: center;
+}
+
+/* Continue button spacing */
+
+#ow-challenge-7.ow07-completed #ow07-continue {
+  margin-top: 8px;
+}
+
+
+/* ==========================================
+   CARD 07 — RESULT PAGE
+   MATCH OTHER RESULT SCREENS
+========================================== */
+
+/* Hide original gameplay heading */
+
+#ow-challenge-7.ow07-completed > .eyebrow,
+#ow-challenge-7.ow07-completed > h2 {
+  display: none;
+}
+
+/* Remove the outer gameplay panel */
+
+#ow-challenge-7.ow07-completed #ow07-panel {
+  max-width: 740px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+}
+
+/* Hide gameplay information */
+
+#ow-challenge-7.ow07-completed .ow-panel-heading {
+  display: none;
+}
+
+/* Completion layout */
+
+#ow-challenge-7.ow07-completed .ow07-success {
+  width: 100%;
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+
+/* Animated tick in place of CHALLENGE COMPLETED */
+
+#ow-challenge-7.ow07-completed .ow07-success-check {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 15px;
+}
+
+/* Same heading as other result pages */
+
+#ow-challenge-7.ow07-completed .ow07-success h2 {
+  display: block;
+  font-family: var(--heading);
+  font-size: clamp(39px, 5.2vw, 60px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.6px;
+  color: var(--yellow);
+  margin: 8px 0;
+}
+
+/* Same description typography */
+
+#ow-challenge-7.ow07-completed .ow07-result-copy {
+  max-width: 510px;
+  margin: 18px auto;
+  padding: 0;
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--white);
+  text-align: center;
+}
+
+/* Same assessment box with top and bottom lines */
+
+#ow-challenge-7.ow07-completed .ow07-result-assessment {
+  width: 100%;
+  max-width: 530px;
+  margin: 27px auto 28px;
+  padding: 22px;
+
+  border: none;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+
+/* OUR ASSESSMENT in yellow */
+
+#ow-challenge-7.ow07-completed
+.ow07-result-assessment .panel-label {
+  color: var(--yellow);
+  font-family: var(--subheading);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.4px;
+  margin: 0;
+}
+
+/* Assessment sentence in white */
+
+#ow-challenge-7.ow07-completed
+#ow07-result-assessment {
+  color: var(--white);
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+  margin: 15px 0 0;
+  text-align: center;
+}
+
+/* Standard continue button spacing */
+
+#ow-challenge-7.ow07-completed #ow07-continue {
+  margin: 0 auto;
+}
+
+/* Responsive heading sizing */
+
+@media (max-height: 760px) {
+  #ow-challenge-7.ow07-completed .ow07-success h2 {
+    font-size: clamp(36px, 4.5vw, 52px);
+  }
+}
+
+@media (max-width: 600px) {
+  #ow-challenge-7.ow07-completed .ow07-success h2 {
+    font-size: clamp(36px, 9vw, 50px);
+  }
+}
+
+
+/* ==========================================
+   PRESSURE — GAMEPLAY CLEANUP
+   CARDS 08 AND 09
+========================================== */
+
+/* Hide the introductory instruction once
+   the Card 08 game is visible. */
+
+#pr-challenge-8:has(#pr08-game:not([hidden]))
+> .pr-instruction {
+  display: none;
+}
+
+/* Hide the introductory instruction once
+   the Card 09 game is visible. */
+
+#pr-challenge-9:has(#pr09-game:not([hidden]))
+> .pr-instruction {
+  display: none;
+}
+
+/* Equal spacing between the heading
+   and the gameplay panels. */
+
+#pr-challenge-8 #pr08-game,
+#pr-challenge-9 #pr09-game {
+  margin-top: 28px;
+}
+
+/* Maintain consistent spacing on
+   smaller mobile screens. */
+
+@media (max-width: 600px) {
+  #pr-challenge-8 #pr08-game,
+  #pr-challenge-9 #pr09-game {
+    margin-top: 22px;
+  }
+}
+
+
+/* ==========================================
+   CONSISTENT YELLOW GAME COMMENTARY
+   ALL GAME STAGES — 14PX
+========================================== */
+
+.dynamic-message,
+.imp-screen .imp-status,
+.ow-screen .ow-status,
+.pr-screen .pr-headline {
+  font-size: 15px;
+}
+
+/* Recorded behavior heading in white */
+
+#obedience-report .recorded-behavior-label {
+  color: var(--white);
+}
+
+/* Score analysis — row alignment */
+
+#obedience-report .end-report-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#obedience-report .end-report-row >
+span:first-child {
+  margin: 0;
+  align-self: center;
+}
+
+#obedience-report .end-report-mood-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  line-height: 1.4;
+  align-self: center;
+}
+
+#end-report-mood-image {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  object-fit: contain;
+}
+
+#end-report-mood-image[hidden] {
+  display: none !important;
+}
+
+#end-report-mood {
+  margin: 0;
+  padding: 0;
+  line-height: 1.4;
+}
+/* Compliant — interaction panel spacing */
+
+#ending-compliant .end-interaction {
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+#ending-compliant .end-panel-copy {
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+/* END OF GAME — Button spacing */
+
+#game-complete #end-play-again {
+  margin-top: 30px;
+}
+
+#game-complete .end-closing-line {
+  font-size: 16px;
+}
+
+
+
+
